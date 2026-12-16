@@ -403,6 +403,27 @@
   .typing i:nth-child(3){animation-delay:.36s}
   @keyframes blink{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
 
+  /* 采购商端 · 寻源找品：快捷场景标签 + 商品检索结果 */
+  .q-role{flex:none;font-size:10px;line-height:1;padding:3px 6px;border-radius:8px;background:#fff2e4;color:#c9853b;white-space:nowrap}
+  .msg.bot .bubble.rich{white-space:normal;max-width:calc(100% - 40px);padding:12px 13px}
+  .src-sec{font-size:12px;font-weight:700;color:#c9853b;margin-bottom:6px;display:flex;align-items:center;gap:5px}
+  .src-sec::before{content:"";width:4px;height:12px;border-radius:2px;background:#f0a95a;flex:none}
+  .src-desc{font-size:12px;line-height:1.65;color:#5b5f6b;margin-bottom:10px;white-space:pre-line}
+  .src-summary{font-size:12.5px;font-weight:600;color:#2c2f36;margin:0 0 9px}
+  .src-card{display:flex;align-items:center;gap:9px;padding:8px 9px;border:1px solid #eee9f5;border-radius:10px;margin-bottom:8px;background:#fbfaff}
+  .src-thumb{width:40px;height:40px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center}
+  .src-info{flex:1;min-width:0}
+  .src-name{font-size:12px;font-weight:600;color:#2c2f36;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .src-price{font-size:12px;font-weight:700;color:#e5623b;margin-top:2px}
+  .src-moq{font-size:10.5px;color:#8b90a0;margin-top:1px}
+  .src-btns{display:flex;flex-direction:column;gap:5px;flex:none}
+  .src-btn{font-size:10.5px;line-height:1;padding:6px 8px;border-radius:12px;border:1px solid #8b5cf6;background:#fff;color:#7c6bf0;white-space:nowrap;cursor:pointer;font-family:inherit}
+  .src-btn.warn{border-color:#f0a95a;color:#c9853b}
+  .src-btn:active{opacity:.7}
+  .src-more{text-align:center;font-size:11.5px;color:#8b90a0;padding:4px 0 2px;cursor:pointer}
+  .src-foot{text-align:center;font-size:11px;color:#8b90a0;margin-top:4px}
+  .src-link{color:#7c6bf0;cursor:pointer;text-decoration:underline}
+
   /* 底部输入区 */
   .chat-bottom{
     flex:none;background:#fff;border-top:1px solid #eee9fa;
@@ -2770,7 +2791,6 @@ const FLOWS = {
         { kind:'switch', label:'保留原始背景音', desc:'仅替换人声，保留音乐与环境音', on:true },
         { kind:'switch', label:'人声降噪与增强', desc:'去除底噪，让配音更清晰', on:true },
       ]},
-      { type:'chips', label:'输出格式', options:['MP4 视频','MOV 视频','仅音频 MP3'], default:0 },
     ]},
     { name:'字幕翻译', intro:'识别原视频语音并译成目标语言字幕，可烧入画面或导出字幕文件', cta:'开始翻译',
       pricing:{ price:10, unit:'个语言版本', source:'目标语言' },
@@ -5694,7 +5714,45 @@ const QUICK_QUESTIONS = [
   '过去一周店铺经营数据分析',
   '帮我生成一张商品白底图',
   '适合东南亚市场的选品方向',
+  '寻源找品',
 ];
+
+/* 采购商端场景：寻源找品（带采购图标） */
+const SOURCE_Q = '寻源找品';
+const SRC_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3.5h2.6l2.4 11h11.5l2.1-8H6"/></svg>';
+const SOURCE_GOODS = [
+  { name:'主站发布商品', price:'¥5', moq:'最低起订量 1 根', buy:'加购拿单', g:'linear-gradient(135deg,#ffd9a8,#e08a2b)' },
+  { name:'cc3', price:'¥6666', moq:'最低起订量 1 件', buy:'加购拿单', g:'linear-gradient(135deg,#b7d0f8,#5b8cc9)' },
+  { name:'小店进货专区商品-包邮（人民币）', price:'¥5', moq:'最低起订量 2 个', buy:'加购拿单', g:'linear-gradient(135deg,#cdeedd,#4f9b74)' },
+  { name:'CC', price:'¥203.61', moq:'最低起订量 1 Piece', buy:'一键询货', extra:'加购拿单', g:'linear-gradient(135deg,#e4d8ff,#7d5fc9)' },
+  { name:'动漫同款白柳绑定9710模式', price:'¥100', moq:'最低起订量 1 件', buy:'加购拿单', g:'linear-gradient(135deg,#ffd6e0,#c9648a)' },
+];
+function sourcingHTML(){
+  const goods = SOURCE_GOODS.map(o => `
+    <div class="src-card">
+      <div class="src-thumb" style="background:${o.g}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.2 11H5.2L4 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div>
+      <div class="src-info">
+        <div class="src-name">${o.name}</div>
+        <div class="src-price">${o.price}</div>
+        <div class="src-moq">${o.moq}</div>
+      </div>
+      <div class="src-btns">
+        ${o.extra ? `<button class="src-btn warn" onclick="sourceAct('一键询货')">${o.buy}</button>` : ''}
+        <button class="src-btn" onclick="sourceAct('加购拿单')">${o.extra ? o.extra : o.buy}</button>
+      </div>
+    </div>`).join('');
+  return `<div class="src-sec">检索商品</div>
+    <div class="src-desc">从本次商品检索结果看，咱们之前关注的 K-pop 周边、DIY 平面材料包、动漫周边等有新增进展，系统找到了 27 款相关商品，价格区间在 5 元到 6666 元不等。其中销量较好的办公胶带单价 5-8 元、销量 12 件。这些商品能帮助咱们验证 K-pop 周边、DIY 类小物价与办公胶带类，销量不佳。可以重点关注价格亲民、销量高的品类，比如便利贴和办公胶带，看看能不能结合年轻人喜欢的流行文化元素做拓展。</div>
+    <div class="src-summary">已结合您的需求偏好，为您找到以下商品。</div>
+    ${goods}
+    <div class="src-more" onclick="sourceAct('查看更多')">查看更多 ›</div>
+    <div class="src-foot">没有找到合适的商品？试试 <span class="src-link" onclick="sourceFindMore()">帮我找货</span></div>`;
+}
+function sourceAct(a){ toast(a + '（原型演示）'); }
+function sourceFindMore(){
+  const inp = document.getElementById('chatInput');
+  if (inp){ inp.value = '帮我找货：K-pop 周边与 DIY 材料包'; sendChat(); }
+}
 
 const FUNC_TABS = [
   { name: 'AI图片创作', icon: 'image',     cat: 'image' },
@@ -5719,6 +5777,9 @@ let chatSeq = 0;            // 新对话计数：防止上一轮的打字回调�
 
 function replyFor(q){
   const t = q.replace(/\s/g, '');
+  if (/寻源|找品|找货|找商品|找商家|找货源|sourcing/i.test(t)) {
+    return { html: sourcingHTML() };
+  }
   if (/能做|什么|功能|会点/.test(t)) {
     return '我是集宝，你的一句话就是指令。我能帮你：\n· 内容创作：商品白底图、场景图、卖点图、宣传视频、数字人口播\n· 智能翻译：商品详情、图片、视频字幕多语种翻译\n· 商机经营：选品推荐、商机探查、海外买家线索\n· 贸易赋能：智能发品、AI智能报关、经营数据分析\n直接说需求就行，比如"给这款电钻做一张卖点图"。';
   }
@@ -5755,9 +5816,7 @@ function renderChat(){
   if (!chatMsgs.length){
     chatBody.innerHTML = `<div class="q-list">${QUICK_QUESTIONS.map(q => `
       <button class="q-chip" onclick="pickQuick('${q}')">
-        <span class="q-spark">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2 5.7 5.7 2-5.7 2-2 5.7-2-5.7-5.7-2 5.7-2z"/></svg>
-        </span>${q}
+        <span class="q-spark">${q === SOURCE_Q ? SRC_ICON : '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2 5.7 5.7 2-5.7 2-2 5.7-2-5.7-5.7-2 5.7-2z"/></svg>'}</span>${q}${q === SOURCE_Q ? '<span class="q-role">采购商端</span>' : ''}
       </button>`).join('')}</div>`;
     return;
   }
@@ -5767,7 +5826,7 @@ function renderChat(){
          <span class="m-ava">
            <img src="assets/jibao-face.png" alt="" width="132" height="132">
          </span>
-         <div class="bubble"${m.typing ? ' style="padding:12px var(--pad-card)"' : ''}>${m.typing
+         <div class="bubble${m.html ? ' rich' : ''}"${m.typing ? ' style="padding:12px var(--pad-card)"' : ''}>${m.typing
             ? '<div class="typing"><i></i><i></i><i></i></div>'
             : m.text}</div>
        </div>`
@@ -5880,7 +5939,8 @@ function sendChatText(text){
   const idx = chatMsgs.length - 1;
   setTimeout(() => {
     if (seq !== chatSeq) return;          // 期间已开新对话，丢弃旧回复
-    chatMsgs[idx] = { role: 'bot', text: replyFor(text) };
+    const rep = replyFor(text);
+    chatMsgs[idx] = (rep && rep.html) ? { role:'bot', text:rep.html, html:true } : { role:'bot', text:rep };
     renderChat();
   }, 850);
 }
