@@ -421,8 +421,28 @@
   .src-btn.warn{border-color:#f0a95a;color:#c9853b}
   .src-btn:active{opacity:.7}
   .src-more{text-align:center;font-size:11.5px;color:#8b90a0;padding:4px 0 2px;cursor:pointer}
-  .src-foot{text-align:center;font-size:11px;color:#8b90a0;margin-top:4px}
+  .src-foot{text-align:center;font-size:11px;color:#8b90a0;margin-top:4px;line-height:1.6}
   .src-link{color:#7c6bf0;cursor:pointer;text-decoration:underline}
+  /* 询盘 / 询货 / 询价 */
+  .inq-lead{font-size:12px;color:#5b5f6b;line-height:1.6;margin-bottom:9px}
+  .inq-card{display:block;width:100%;text-align:left;background:var(--ibg);border:1px solid transparent;border-radius:10px;padding:10px 11px;margin-bottom:8px;cursor:pointer;font-family:inherit}
+  .inq-card:active{border-color:var(--ic)}
+  .inq-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+  .inq-hd b{font-size:12.5px;color:var(--ic);font-weight:700}
+  .inq-hd i{font-style:normal;font-size:10px;line-height:1;padding:3px 7px;border-radius:8px;background:#fff;color:var(--ic);white-space:nowrap}
+  .inq-desc{display:block;font-size:11.5px;color:#5b5f6b;line-height:1.6}
+  .inq-go{display:block;font-size:11px;color:var(--ic);font-weight:600;margin-top:6px}
+  .inq-tip{font-size:10.5px;color:#9297a4;line-height:1.6;margin-top:2px}
+  .inq-field{display:flex;gap:9px;padding:8px 0;border-bottom:1px dashed #ece7fb}
+  .inq-field:last-of-type{border-bottom:none}
+  .inq-ix{flex:none;font-size:10px;color:#a99ad6;font-weight:700;padding-top:1px}
+  .inq-field b{display:block;font-size:12px;color:#2c2f36;font-weight:600}
+  .inq-field span{display:block;font-size:11px;color:#8b90a0;line-height:1.5;margin-top:2px}
+  .inq-note{font-size:11px;color:#5b5f6b;line-height:1.65;background:#f7f6fc;border-radius:8px;padding:9px 10px;margin-top:8px}
+  .inq-acts{display:flex;gap:8px;margin-top:10px}
+  .inq-btn{flex:1;font-size:11.5px;line-height:1;padding:8px;border-radius:10px;border:none;background:#7c6bf0;color:#fff;cursor:pointer;font-family:inherit}
+  .inq-btn.ghost{background:#fff;border:1px solid #d8cff5;color:#7c6bf0}
+  .inq-btn:active{opacity:.75}
 
   /* 底部输入区 */
   .chat-bottom{
@@ -5721,11 +5741,11 @@ const QUICK_QUESTIONS = [
 const SOURCE_Q = '寻源找品';
 const SRC_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3.5h2.6l2.4 11h11.5l2.1-8H6"/></svg>';
 const SOURCE_GOODS = [
-  { name:'主站发布商品', price:'¥5', moq:'最低起订量 1 根', buy:'加购拿单', g:'linear-gradient(135deg,#ffd9a8,#e08a2b)' },
-  { name:'cc3', price:'¥6666', moq:'最低起订量 1 件', buy:'加购拿单', g:'linear-gradient(135deg,#b7d0f8,#5b8cc9)' },
-  { name:'小店进货专区商品-包邮（人民币）', price:'¥5', moq:'最低起订量 2 个', buy:'加购拿单', g:'linear-gradient(135deg,#cdeedd,#4f9b74)' },
-  { name:'CC', price:'¥203.61', moq:'最低起订量 1 Piece', buy:'一键询货', extra:'加购拿单', g:'linear-gradient(135deg,#e4d8ff,#7d5fc9)' },
-  { name:'动漫同款白柳绑定9710模式', price:'¥100', moq:'最低起订量 1 件', buy:'加购拿单', g:'linear-gradient(135deg,#ffd6e0,#c9648a)' },
+  { name:'主站发布商品', price:'¥5', moq:'最低起订量 1 根', buy:'加购货单', g:'linear-gradient(135deg,#ffd9a8,#e08a2b)' },
+  { name:'cc3', price:'¥6666', moq:'最低起订量 1 件', buy:'加购货单', g:'linear-gradient(135deg,#b7d0f8,#5b8cc9)' },
+  { name:'小店进货专区商品-包邮（人民币）', price:'¥5', moq:'最低起订量 2 个', buy:'加购货单', g:'linear-gradient(135deg,#cdeedd,#4f9b74)' },
+  { name:'CC', price:'¥203.61', moq:'最低起订量 1 Piece', buy:'一键询货', extra:'加购货单', g:'linear-gradient(135deg,#e4d8ff,#7d5fc9)' },
+  { name:'动漫同款白柳绑定9710模式', price:'¥100', moq:'最低起订量 1 件', buy:'加购货单', g:'linear-gradient(135deg,#ffd6e0,#c9648a)' },
 ];
 function sourcingHTML(){
   const goods = SOURCE_GOODS.map(o => `
@@ -5738,7 +5758,7 @@ function sourcingHTML(){
       </div>
       <div class="src-btns">
         ${o.extra ? `<button class="src-btn warn" onclick="sourceAct('一键询货')">${o.buy}</button>` : ''}
-        <button class="src-btn" onclick="sourceAct('加购拿单')">${o.extra ? o.extra : o.buy}</button>
+        <button class="src-btn" onclick="sourceAct('加购货单')">${o.extra ? o.extra : o.buy}</button>
       </div>
     </div>`).join('');
   return `<div class="src-sec">检索商品</div>
@@ -5746,12 +5766,72 @@ function sourcingHTML(){
     <div class="src-summary">已结合您的需求偏好，为您找到以下商品。</div>
     ${goods}
     <div class="src-more" onclick="sourceAct('查看更多')">查看更多 ›</div>
-    <div class="src-foot">没有找到合适的商品？试试 <span class="src-link" onclick="sourceFindMore()">帮我找货</span></div>`;
+    <div class="src-foot">看中哪款？点「加购货单」加入采购清单，或 <span class="src-link" onclick="sourceInquire()">帮我询盘</span></div>`;
 }
 function sourceAct(a){ toast(a + '（原型演示）'); }
-function sourceFindMore(){
+function sourceInquire(){
   const inp = document.getElementById('chatInput');
-  if (inp){ inp.value = '帮我找货：K-pop 周边与 DIY 材料包'; sendChat(); }
+  if (inp){ inp.value = '帮我询盘'; sendChat(); }
+}
+
+/* ============ 采购商端 · 询盘 / 询货 / 询价 ============
+   询货：找商品/供应商（寻源，见 sourcingHTML）
+   询盘 Inquiry：表达采购意向、问规格/MOQ/认证/样品/交期，试探合作意向
+   询价 RFQ：明确规格+数量+交期、索取正式报价，采购信号最强 */
+const INQ_TYPES = [
+  { key:'询货', name:'询货 · 找货源', tag:'寻源', desc:'只找「有没有这个货、哪家有」，用于开发供应商、比选货源。', c:'#4f9b74', bg:'#eaf6ef' },
+  { key:'询盘', name:'询盘 · Inquiry', tag:'问信息', desc:'看中款式后发问：规格、材质、MOQ、认证、样品、交期，试探合作意向，不具约束力。', c:'#c9853b', bg:'#fff4e6' },
+  { key:'询价', name:'询价 · RFQ', tag:'要报价', desc:'规格、数量、交期都明确，请对方给正式报价；最接近下单，采购信号最强，优先回复。', c:'#7c6bf0', bg:'#f1eeff' },
+];
+function inquiryGuideHTML(){
+  const cards = INQ_TYPES.map(x => `
+    <button class="inq-card" onclick="startInquiry('${x.key}')" style="--ic:${x.c};--ibg:${x.bg}">
+      <span class="inq-hd"><b>${x.name}</b><i>${x.tag}</i></span>
+      <span class="inq-desc">${x.desc}</span>
+      <span class="inq-go">发起${x.key} ›</span>
+    </button>`).join('');
+  return `<div class="inq-sec">采购三步：询货 → 询盘 → 询价</div>
+    <div class="inq-lead">告诉我你现在到哪一步，我按对应方式帮你发出：</div>
+    ${cards}
+    <div class="inq-tip">询盘、询价无法律约束力，初期可同时发给多家比条件；进入比价请用询价单（RFQ），供应商会更重视。</div>`;
+}
+const INQ_FIELDS = {
+  '询货': [
+    ['目标商品/品类', '如 K-pop 周边、办公胶带、DIY 材料包'],
+    ['规格与用途', '尺寸/材质/适用场景，可贴图'],
+    ['目标市场', '如东南亚、欧美'],
+    ['期望条件', '价格带、起订量、是否需要现货'],
+  ],
+  '询盘': [
+    ['商品与款式', '商品名/型号，附图片或链接'],
+    ['想了解的信息', '规格、材质、MOQ、认证(CE/ISO)、样品、交期'],
+    ['预估数量', '试单量 / 大货量，便于对方给阶梯价'],
+    ['目标市场', '便于对方判断认证与贸易条款'],
+  ],
+  '询价': [
+    ['商品型号与规格', '型号、尺寸、材质、包装，越具体越好'],
+    ['采购数量', '试单量 + 大货量，可要阶梯报价'],
+    ['交期与交货地', '期望交期、目的港/目的地'],
+    ['贸易条款', 'FOB/CIF/EXW、付款方式、报价有效期'],
+  ],
+};
+const INQ_NOTE = {
+  '询货': '询货用于找货源、开发供应商。我把上面的要素整理成一封寻源需求，可同时发给多家比货比价。',
+  '询盘': '询盘 Inquiry 用于试探合作意向、收集产品信息，不具法律约束力。请把上面的信息补充完整，我据此生成对外询盘草稿。',
+  '询价': '询价 RFQ 是最接近下单的一步，请务必写清规格、数量、交期与贸易条款——信息越完整，报价越可比、供应商越优先处理。',
+};
+function inquiryDraftHTML(kind){
+  const rows = INQ_FIELDS[kind].map(([k,v],i) => `
+    <div class="inq-field"><span class="inq-ix">${String(i+1).padStart(2,'0')}</span><div><b>${k}</b><span>${v}</span></div></div>`).join('');
+  const label = INQ_TYPES.find(x => x.key === kind);
+  return `<div class="inq-sec">${kind === '询价' ? '询价单 · RFQ' : (kind === '询盘' ? '询盘单 · Inquiry' : '询货需求')}</div>
+    <div class="inq-lead">按下面 4 项补充信息，我就能生成正式的${kind}内容：</div>
+    ${rows}
+    <div class="inq-note">${INQ_NOTE[kind]}</div>
+    <div class="inq-acts"><button class="inq-btn" onclick="sourceAct('复制${kind}模板')">复制模板</button><button class="inq-btn ghost" onclick="sourceInquire()">返回选择</button></div>`;
+}
+function startInquiry(kind){
+  pickQuick(kind === '询价' ? '生成询价单 RFQ' : (kind === '询盘' ? '生成询盘单 Inquiry' : '生成询货需求'));
 }
 
 const FUNC_TABS = [
@@ -5777,8 +5857,15 @@ let chatSeq = 0;            // 新对话计数：防止上一轮的打字回调�
 
 function replyFor(q){
   const t = q.replace(/\s/g, '');
-  if (/寻源|找品|找货|找商品|找商家|找货源|sourcing/i.test(t)) {
+  if (/寻源|找品|找货|找商品|找商家|找货源|sourcing/i.test(t) && !/询盘|询价|询货/.test(t)) {
     return { html: sourcingHTML() };
+  }
+  if (/询盘单|询价单|RFQ|询货需求|Inquiry/i.test(t)) {
+    const kind = /询货需求/.test(t) ? '询货' : (/询价单|RFQ/i.test(t) ? '询价' : '询盘');
+    return { html: inquiryDraftHTML(kind) };
+  }
+  if (/询盘|询价|询货/.test(t)) {
+    return { html: inquiryGuideHTML() };
   }
   if (/能做|什么|功能|会点/.test(t)) {
     return '我是集宝，你的一句话就是指令。我能帮你：\n· 内容创作：商品白底图、场景图、卖点图、宣传视频、数字人口播\n· 智能翻译：商品详情、图片、视频字幕多语种翻译\n· 商机经营：选品推荐、商机探查、海外买家线索\n· 贸易赋能：智能发品、AI智能报关、经营数据分析\n直接说需求就行，比如"给这款电钻做一张卖点图"。';
