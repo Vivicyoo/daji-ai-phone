@@ -688,6 +688,7 @@
   .upload-box .u-plus{font-size:22px;line-height:1;color:var(--text-3);font-weight:300}
   /* 选项卡：标题 + 说明（标注方式等 2 选 1） */
   .chips.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .chips.cards.cols1{grid-template-columns:1fr}
   .cards .chip{
     height:auto;padding:10px 11px;border-radius:12px;flex-direction:column;align-items:flex-start;
     gap:3px;background:#fff;
@@ -1922,6 +1923,95 @@
   .ls-trans{font-size:30px;font-weight:700;line-height:1.4;word-break:break-word}
   .ls-src{font-size:13px;color:#c3d0f2;line-height:1.6}
   .ls-lang{font-size:11.5px;color:#8fa5de;margin-top:6px}
+  /* 胶囊下方随选项切换的说明行 */
+  .mode-tip{margin-top:8px}
+  /* 商品换色 · 预设色卡 */
+  .chips.swatch-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .swatch-chips .chip{
+    flex:none;height:40px;padding:0 12px;border-radius:10px;gap:6px;justify-content:center;
+    font-size:12px;white-space:nowrap;background:#f4f5fa;
+  }
+  .swatch-chips .cdot{width:13px;height:13px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.12)}
+  .sc-custom-wrap{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+  .sc-custom-head{font-size:12px;color:var(--text-2);margin-bottom:9px}
+  .sc-custom-row{display:flex;align-items:center;gap:9px}
+  .sc-preview{width:38px;height:38px;flex:none;border-radius:10px;border:1px solid var(--line-strong);background:#fff;box-sizing:border-box}
+  .sc-custom-wrap .sc-hex{flex:1;min-width:0;height:38px;font-size:12px}
+  .sc-quick{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:11px}
+  .sc-dot{width:23px;height:23px;flex:none;border-radius:50%;border:1px solid rgba(0,0,0,.14);padding:0;cursor:pointer;box-sizing:border-box}
+  .sc-dot.on{outline:2px solid var(--accent);outline-offset:2px}
+  .sc-quick-tip{font-size:11px;color:var(--text-3)}
+  /* 商品换色 · 描述生成参考花色 */
+  .ds-desc{width:100%;box-sizing:border-box}
+  .ds-genrow{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .ds-gen{
+    height:38px;padding:0 15px;border:1px solid #e0b070;border-radius:10px;background:#fffaf0;
+    color:#b06c22;font-size:12.5px;font-family:inherit;cursor:pointer;
+  }
+  .ds-gen.busy{opacity:.6}
+  .ds-fee{font-size:11px;color:var(--text-3)}
+  .ds-swatchlist{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .ds-item{display:flex;align-items:center;gap:11px;padding:9px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+  .ds-item.on{border-color:var(--accent);background:var(--accent-soft)}
+  .ds-art{width:46px;height:46px;border-radius:8px;flex:none;background:#e8e2d6;border:1px solid var(--line)}
+  .ds-info{flex:1;min-width:0}
+  .ds-info b{display:block;font-size:12px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ds-info small{display:block;font-size:10.5px;color:var(--text-3);margin-top:3px}
+  .ds-x{flex:none;width:24px;height:24px;border:0;background:none;color:var(--text-3);font-size:18px;line-height:1;cursor:pointer}
+  .ds-empty{font-size:11.5px;color:var(--text-3);text-align:center;padding:14px 0;border:1px dashed var(--line-strong);border-radius:10px}
+  /* 试穿试用 · 平台模板库 */
+  .tpl-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+  .tpl-tabs::-webkit-scrollbar{display:none}
+  .tpl-tab{flex:none;height:30px;padding:0 11px;border:1px solid var(--line-strong);border-radius:15px;background:#fff;color:var(--text-2);font-size:11.5px;font-family:inherit;white-space:nowrap;cursor:pointer}
+  .tpl-tab.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  .tpl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .tpl-card{position:relative;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#f3f4f8;cursor:pointer;padding:0}
+  .tpl-card.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(124,107,240,.16)}
+  .tpl-card .tpl-art{display:block;width:100%;aspect-ratio:1/1.12}
+  .tpl-card .tpl-art svg{display:block;width:100%;height:100%}
+  .tpl-name{display:block;padding:6px 4px;font-size:11px;color:var(--text-2);text-align:center}
+  .tpl-tag{position:absolute;top:6px;left:6px;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.9);color:var(--accent);font-size:10px}
+  /* AI标尺图 · 三 tab + 内嵌画布 */
+  .rc-modes .chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .rc-hint{margin-top:9px;font-size:11.5px;color:var(--text-2);line-height:1.5}
+  .rc-pane{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .rc-sub-t{font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:7px}
+  .rc-sub-t .req{color:#e05b5b;margin-left:2px}
+  .rc-pane .f-note{margin:0 0 9px}
+  .rc-desc{width:100%;box-sizing:border-box}
+  .rc-chips{display:flex;flex-wrap:wrap;gap:7px}
+  .rc-chip{height:29px;padding:0 11px;border:1px solid var(--line-strong);border-radius:15px;background:#fff;color:var(--text-2);font-size:11.5px;font-family:inherit;cursor:pointer}
+  .rc-chip.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  .rc-empty{font-size:11.5px;color:var(--text-3)}
+  .rc-canvas{margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
+  .rc-cv-head{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+  .rc-cv-title{font-size:12.5px;font-weight:600;color:var(--text)}
+  .rc-cv-file{flex:1;min-width:0;font-size:10.5px;color:var(--text-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+  .rc-mini{flex:none;height:26px;padding:0 9px;border:1px solid var(--line-strong);border-radius:13px;background:#fff;color:var(--text-2);font-size:10.5px;font-family:inherit;cursor:pointer}
+  .rc-stage{position:relative;width:100%;aspect-ratio:440/330;background:#eceef3;border-radius:11px;overflow:hidden;touch-action:none}
+  .rc-stage svg{display:block;width:100%;height:100%}
+  .rc-end{cursor:pointer}
+  .rc-tag{cursor:pointer}
+  .rc-pick{position:absolute;left:8px;top:8px;right:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:9px;background:rgba(30,34,48,.86);color:#fff;font-size:11px}
+  .rc-pick b{font-size:11.5px}
+  .rc-pick span{flex:1;min-width:80px;color:#d7dbe8}
+  .rc-pick button{flex:none;height:22px;padding:0 8px;border:1px solid rgba(255,255,255,.4);border-radius:11px;background:none;color:#fff;font-size:10.5px;font-family:inherit;cursor:pointer}
+  .rc-edit{margin-top:10px;padding:10px;border:1px solid var(--line-strong);border-radius:10px;background:#fff}
+  .rc-edit-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .rc-edit-h b{font-size:12px;color:var(--text)}
+  .rc-edit-h span{font-size:10.5px;color:var(--text-3)}
+  .rc-edit-row{display:flex;gap:6px;align-items:center}
+  .rc-inp{flex:1;min-width:0;height:34px;padding:0 10px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;color:var(--text);font-size:12px;font-family:inherit;box-sizing:border-box}
+  .rc-btn{height:34px;padding:0 11px;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:#fff;font-size:11.5px;font-family:inherit;white-space:nowrap;cursor:pointer}
+  .rc-btn.ghost{border-color:var(--line-strong);background:#fff;color:var(--text-2)}
+  .rc-ico{width:32px;height:34px;flex:none;border:1px solid var(--line-strong);border-radius:8px;background:#fff;color:var(--text-3);font-size:17px;line-height:1;cursor:pointer}
+  .rc-edit-s{font-size:10.5px;color:var(--text-3);margin-top:7px;line-height:1.5}
+  .rc-list{margin-top:11px}
+  .rc-list-h{font-size:11.5px;color:var(--text-2);cursor:pointer;padding:3px 0}
+  .rc-list-h.open{color:var(--accent)}
+  .rc-list .rc-chips{margin-top:6px}
+  .rc-cv-foot{display:flex;gap:8px;margin-top:11px}
+  .rc-cv-foot .rc-btn{flex:1}
   @media (max-width:360px){
     .lv-who{font-size:11px;padding:0 8px}
     .lv-text{font-size:12px;padding:0 9px}
@@ -2902,54 +2992,38 @@ const FLOWS = {
     { type:'chips', label:'生图比例', required:true, options:['1:1','4:3','9:16'], default:0, note:'1:1 平台主图 · 4:3 详情页横图 · 9:16 竖版主图 / 详情长图；默认 1:1' },
     { type:'chips', label:'文案语种', required:true, multi:true, default:0, options:['中文','英语','阿拉伯语','泰语','印尼语','越南语','韩语','马来语','蒙古语'], note:'按所选语言输出整套卖点图，每个语种 1 张，按语种数计' },
   ]},
-  '试穿试用': { intro:'上传人物图与商品图，AI 自动完成上身试穿与场景融合，快速产出真人试用效果图', cta:'开始试穿',
-    pricing:{ price:12, unit:'张', source:'生成张数' },
+  '试穿试用': { title:'试穿试用', intro:'上传商品图与模特参考，生成真实上身效果图', cta:'开始处理',
+    pricing:{ price:12, unit:'张', count:()=>1 },
     fields:[
-    { type:'upload2', label:'人物图 + 商品图', required:true, labels:[
-      { t:'人物图', hint:'正面或半身，光线均匀' },
-      { t:'商品平铺图', hint:'完整展示版型，白底最佳' },
-    ], note:'人物图请确保已获得本人肖像授权' },
-    { type:'chips', label:'输出比例', options:['1:1','3:4','9:16'], default:0, note:'默认 1:1 平台主图 · 3:4 服装上身图 · 9:16 竖版详情' },
-    { type:'chips', label:'试用类型', required:true, options:['服装试穿','鞋靴试穿','配饰试用','眼镜佩戴','家居摆放'], default:0, note:'单选，决定 AI 的人体建模与贴合方式' },
-    { type:'chips', label:'模特体型', options:['标准体型','偏瘦','偏丰满','高个','娇小'], default:0, note:'选填，用于校准版型松紧与身材比例；默认标准体型' },
-    { type:'chips', label:'生成张数', options:['1张','2张','4张'], default:0, note:'按所选张数批量输出，每张 12 积分' },
+    { type:'upload', label:'商品图片', required:true, count:'（0/1张）', tall:true, uploadText:'上传图片',
+      hint:'上传服装 / 配饰的平铺图或挂拍图，生成模特上身效果图；支持 JPG/JPEG/PNG 格式，单张不超过 25MB，尺寸不小于 300px' },
+    { type:'cards', id:'modelRef', label:'模特参考', note:'选填，不额外计费', default:0, cols:1, options:[
+      { name:'AI 自动匹配', desc:'无需指定模特，AI 依据商品品类自动匹配模特身材与姿态' },
+      { name:'平台模板库', desc:'从平台模板库中选择模板，按所选模板生成试穿效果' },
+      { name:'上传我的模特图', desc:'按上传的模特图生成试穿效果，请确保已取得肖像授权' },
+    ]},
+    { type:'tpllib', label:'平台模板库', sub:true, cond:{ id:'modelRef', is:'平台模板库' } },
+    { type:'upload', label:'我的模特图', sub:true, cond:{ id:'modelRef', is:'上传我的模特图' }, uploadText:'上传模特图',
+      hint:'上传模特半身 / 全身照，正面直立效果最佳；支持 JPG/JPEG/PNG 格式，单张不超过 25MB，尺寸不小于 300px' },
   ]},
-  '商品智能换色': { intro:'保留商品结构与材质纹理，按指定颜色生成多色款效果图，快速验证配色方案', cta:'开始换色',
-    pricing:{ price:6, unit:'个颜色', source:'目标颜色',
-      count(){
-        const mode = chipOnLabel('colorMode') || '预设颜色';
-        if (mode === '参考色卡') return 1;
-        /* 自定义色值一次只支持一个色值 */
-        if (mode === '自定义色值') return 1;
-        const g = flowBody.querySelector('.chips[data-label="目标颜色"]');
-        return g ? g.querySelectorAll('.chip.on').length : 1;
-      } },
+  '商品智能换色': { title:'商品换色', intro:'指定目标花色，精准替换商品表面', cta:'开始处理',
+    pricing:{ price:8, unit:'张', count:()=>1 },
     fields:[
-    { type:'upload', label:'商品图', required:true, hint:'商品主体清晰、无大面积阴影遮挡，效果最佳' },
-    { type:'chips', label:'颜色来源', required:true, id:'colorMode', options:['预设颜色','参考色卡','自定义色值'], default:0, note:'三选一，都是指定「要换成的目标颜色」：选预设色、上传色卡取色，或填写色值' },
-    { type:'chips', label:'目标颜色', required:true, multi:true, default:0, cond:{ id:'colorMode', is:'预设颜色' }, options:['经典黑','奶油白','商务蓝','活力橙','中国红','军绿色','莫兰迪灰'], note:'可多选，每个颜色输出 1 张，按颜色数计费' },
-    { type:'upload', label:'参考色卡', cond:{ id:'colorMode', is:'参考色卡' }, hint:'上传色卡图或目标色参考图，AI 按图中色值取色' },
-    { type:'text', label:'自定义色值', cond:{ id:'colorMode', is:'自定义色值' }, max:30,
-      placeholder:'例：#1B4F9C 或 Pantone 286C' },
-    { type:'chips', label:'输出比例', options:['原图比例','1:1','4:3'], default:0, note:'默认保持原图比例，不裁切画面；需要平台主图时可切换为 1:1' },
+    { type:'upload', label:'商品图片', required:true, count:'（0/1张）', tall:true, uploadText:'上传图片',
+      hint:'支持 JPG/JPEG/PNG 格式，单张不超过 25MB，尺寸不小于 300px' },
+    { type:'chips', label:'目标花色', id:'colorMode', required:true, default:1,
+      options:['选择参考图','选择色卡','描述生成'], modeTips:['上传花色或纹理参考图，AI 将其花色迁移至商品','选取色卡，AI 据此替换商品花色','输入描述生成参考花色，选定后应用于商品'] },
+    { type:'upload', label:'花色参考图', sub:true, cond:{ id:'colorMode', is:'选择参考图' }, uploadText:'上传花色参考图',
+      hint:'支持 JPG/JPEG/PNG 格式，单张不超过 25MB，尺寸不小于 300px' },
+    { type:'swatches', label:'预设色卡', sub:true, cond:{ id:'colorMode', is:'选择色卡' } },
+    { type:'descswatch', label:'描述生成', sub:true, cond:{ id:'colorMode', is:'描述生成' } },
   ]},
   'AI标尺图': { title:'AI 商品标尺图', intro:'尺寸自动标注，直观展示商品真实大小', cta:'开始标注',
     pricing:{ price:8, unit:'张', count:()=>1 },
     fields:[
     { type:'upload', label:'商品图片', required:true, count:'（0/1张）', tall:true,
       hint:'支持上传 JPG/JPEG/PNG 格式图片，单张大小 25MB 以内，尺寸不小于 300px' },
-    { type:'cards', id:'rulerMode', label:'标注方式', required:true, default:0, options:[
-      { name:'智能生成', desc:'按标尺类型与实测数值由 AI 自动标注' },
-      { name:'手绘标尺', desc:'进入手绘画面，手动添加标尺线与刻度文字' },
-    ], note:'智能生成：按标尺类型与实测数值由 AI 自动标注；手绘标尺：进入独立画面手动添加标尺线与刻度文字' },
-    { type:'measure', label:'标尺类型', required:true, numbered:true, cond:{ id:'rulerMode', is:'智能生成' }, max:120,
-      placeholder:'例：这款收纳箱长 32 厘米、宽 18、高 24，加上轮子再高 3 厘米，整体适合床底收纳',
-      autoText:'长 32 厘米 × 宽 18 厘米 × 高 24 厘米（含轮子高 27 厘米）',
-      note:'长 × 宽 × 高：立体商品；长 × 宽：平面商品；高度 / 厚度：单边尺寸或薄型商品；直径 / 周长：圆形商品；重量：仅标注重量；长 × 宽 × 高 + 重量：完整规格',
-      types:['长 × 宽 × 高','长 × 宽','高度 / 厚度','直径 / 周长','重量','长 × 宽 × 高 + 重量'], defaultTypes:[] },
-    { type:'dims', label:'参数数值（选填）', sub:true, cond:{ id:'rulerMode', is:'智能生成' },
-      note:'参数输入框与单位随上方「标尺类型」自动调整；填写实测数值后 AI 会标在图上对应位置，留空则由 AI 按商品比例估算' },
-    { type:'chips', label:'输出比例', numbered:true, cond:{ id:'rulerMode', is:'智能生成' }, options:['原素材比例','1:1','4:3'], default:0, note:'默认保持原素材比例，不裁切画面；需要平台主图时可切换为 1:1' },
+    { type:'rulercanvas', label:'标注方式', required:true },
   ]},
   /* ---- 多语言翻译 ---- */
   '多语言翻译': { intro:'将一份商品内容同时转换为多个目标语言版本，一键生成多语种商品文案', cta:'开始翻译', fields:[
@@ -3364,7 +3438,7 @@ function fieldHTML(f, i){
     return `${groupOpen(f, i)}
       ${stepHead(f, i)}
       ${f.note ? `<div class="f-note warn">${f.note}</div>` : ''}
-      <div class="chips cards" data-multi="0" data-label="${f.label}"${f.id ? ` data-fid="${f.id}"` : ''}>
+      <div class="chips cards${f.cols === 1 ? ' cols1' : ''}" data-multi="0" data-label="${f.label}"${f.id ? ` data-fid="${f.id}"` : ''}>
         ${f.options.map((o, j) => `<span class="chip ${j === (f.default ?? 0) ? 'on' : ''}">
           <span class="co-t">${o.name}</span>
           ${o.desc ? `<span class="co-d">${o.desc}</span>` : ''}
@@ -3456,10 +3530,128 @@ function fieldHTML(f, i){
     return `${groupOpen(f, i)}
       ${stepHead(f, i)}
       ${f.note ? `<div class="f-note warn">${f.note}</div>` : ''}
-      <div class="chips" data-multi="${f.multi ? 1 : 0}" data-label="${f.label}"${f.id ? ` data-fid="${f.id}"` : ''}${f.summary ? ` data-summary="1" data-sum-tpl="${f.summary}"` : ''}>
+      <div class="chips" data-multi="${f.multi ? 1 : 0}" data-label="${f.label}"${f.id ? ` data-fid="${f.id}"` : ''}${f.summary ? ` data-summary="1" data-sum-tpl="${f.summary}"` : ''}${f.modeTips ? ' data-mode-tips="1"' : ''}>
         ${f.options.map((o, j) => `<span class="chip ${j === (f.default ?? 0) ? 'on' : ''}">${o}</span>`).join('')}
       </div>
+      ${f.modeTips ? `<div class="f-note mode-tip">${f.modeTips[f.default ?? 0] || ''}</div>` : ''}
       ${f.summary ? '<div class="chips-sum"></div>' : ''}
+    </div>`;
+  }
+  /* 商品换色 · 预设色卡（带色点）+ 内嵌自定义色号 */
+  if (f.type === 'swatches'){
+    const COLORS = [
+      { n:'经典黑', c:'#1f2329' }, { n:'奶油白', c:'#fbf3e4' }, { n:'商务蓝', c:'#274f8f' },
+      { n:'活力橙', c:'#ff7a1a' }, { n:'中国红', c:'#cf2a1f' }, { n:'军绿色', c:'#4f5d3a' }, { n:'莫兰迪灰', c:'#a8a39d' },
+    ];
+    const QUICK = [
+      { n:'经典黑', c:'#1f2329' }, { n:'奶油白', c:'#fbf3e4' }, { n:'商务蓝', c:'#274f8f' },
+      { n:'活力橙', c:'#ff7a1a' }, { n:'中国红', c:'#cf2a1f' }, { n:'军绿色', c:'#4f5d3a' },
+      { n:'莫兰迪灰', c:'#a8a39d' }, { n:'香槟金', c:'#c9a063' }, { n:'薄荷绿', c:'#7fc7a5' }, { n:'雾粉', c:'#d9a0a8' },
+    ];
+    return `${groupOpen(f, i)}
+      ${stepHead(f, i)}
+      <div class="f-note">选取色卡，AI 据此替换商品花色</div>
+      <div class="chips swatch-chips" data-multi="0" data-label="${f.label}">
+        ${COLORS.map(o => `<span class="chip"><i class="cdot" style="background:${o.c}"></i>${o.n}</span>`).join('')}
+      </div>
+      <div class="sc-custom-wrap" id="scCustomWrap">
+        <div class="sc-custom-head">自定义色号</div>
+        <div class="sc-custom-row">
+          <span class="sc-preview" id="swPreview" aria-label="当前色值预览"></span>
+          <input class="text-in sc-hex" id="swHex" type="text" maxlength="7" placeholder="输入色号，如 CF2A1F" aria-label="自定义色号" oninput="swHexIn(this)">
+        </div>
+        <div class="sc-quick">
+          ${QUICK.map(o => `<button type="button" class="sc-dot" style="background:${o.c}" data-c="${o.c.slice(1).toUpperCase()}" title="${o.n}" aria-label="${o.n}" onclick="swQuickPick(this)"></button>`).join('')}
+          <span class="sc-quick-tip">点选即填入</span>
+        </div>
+      </div>
+    </div>`;
+  }
+  /* 商品换色 · 描述生成参考花色（先生成、再选中；生成扣 5 积分） */
+  if (f.type === 'descswatch'){
+    return `${groupOpen(f, i)}
+      ${stepHead(f, i)}
+      <div class="f-note">输入描述生成参考花色，选定后应用于商品</div>
+      <textarea class="textarea ds-desc" id="dsDesc" rows="2" maxlength="120" placeholder="如「蓝白竖条纹」「米色亚麻纹」"></textarea>
+      <div class="ds-genrow">
+        <button type="button" class="ds-gen" onclick="dsGenSwatch()">生成参考花色</button>
+        <small class="ds-fee">消耗 5 积分</small>
+      </div>
+      <div class="ds-swatchlist" id="dsSwatchList"></div>
+    </div>`;
+  }
+  /* 试穿试用 · 平台模板库（分类横滑 + 模板网格） */
+  if (f.type === 'tpllib'){
+    return `${groupOpen(f, i)}
+      ${stepHead(f, i)}
+      <div class="f-note">从平台模板库中选择模板，按所选模板生成试穿效果</div>
+      <div class="tpllib" id="tplLib">
+        <div class="tpl-tabs" id="tplTabs"></div>
+        <div class="tpl-grid" id="tplGrid"></div>
+      </div>
+    </div>`;
+  }
+  /* AI标尺图 · 标注方式三 tab + 内嵌标尺画布 */
+  if (f.type === 'rulercanvas'){
+    const MODES = ['自动识别','按描述','手动标记'];
+    return `${groupOpen(f, i)}
+      ${stepHead(f, i)}
+      <div class="chips rc-modes" data-multi="0" data-label="标注方式">
+        ${MODES.map((m, j) => `<span class="chip ${j === 0 ? 'on' : ''}">${m}</span>`).join('')}
+      </div>
+      <div class="rc-hint" id="rcHint">识别主体可见宽高，单位为像素。</div>
+      <div class="rc-pane" id="rcPaneAuto">
+        <div class="rc-sub-t">识别结果</div>
+        <div class="f-note">标注已生成，点击画布上的尺寸标签即可编辑。</div>
+        <div class="rc-chips" id="rcAutoChips"></div>
+      </div>
+      <div class="rc-pane" id="rcPaneDesc" style="display:none">
+        <div class="rc-sub-t">尺寸描述<span class="req">*</span></div>
+        <textarea class="textarea rc-desc" id="rcDesc" rows="2" maxlength="120" placeholder="长宽高 30 × 20 × 10 cm" oninput="rcDescIn()">长宽高 30 × 20 × 10 cm</textarea>
+        <div class="f-note">请带上单位，如「长宽高 30 × 20 × 10 cm」。</div>
+        <div class="rc-chips" id="rcDescChips"></div>
+      </div>
+      <div class="rc-pane" id="rcPaneManual" style="display:none">
+        <div class="rc-sub-t">标尺清单</div>
+        <div class="f-note">在下方画布点选起点和终点生成标尺线，可添加多条；点击端点可单独调整。</div>
+        <div class="rc-chips" id="rcManualChips"></div>
+      </div>
+      <div class="rc-canvas" id="rcCanvas">
+        <div class="rc-cv-head">
+          <span class="rc-cv-title">标尺画布</span>
+          <span class="rc-cv-file" id="rcCvFile">示例 · 电热水壶　1200 × 750 px</span>
+          <button class="rc-mini" type="button" onclick="rcOrigToggle()">原图预览</button>
+        </div>
+        <div class="rc-stage" id="rcStage">
+          <svg id="rcSvg" viewBox="0 0 440 330" xmlns="http://www.w3.org/2000/svg">
+            <image id="rcSvgImg" href="" x="0" y="0" width="440" height="330" preserveAspectRatio="xMidYMid slice"></image>
+            <g id="rcLayer"></g>
+          </svg>
+          <div class="rc-pick" id="rcPickTip" style="display:none">
+            <b id="rcPickTitle">手动标记 · 选择起点</b>
+            <span>点击图片选点</span>
+            <button type="button" onclick="rcCancelPick()">取消选点</button>
+          </div>
+        </div>
+        <div class="rc-edit" id="rcEdit" style="display:none">
+          <div class="rc-edit-h"><b id="rcEditName">宽度</b><span id="rcEditMeta">像素</span></div>
+          <div class="rc-edit-row">
+            <input class="rc-inp" id="rcEditVal" placeholder="656 px" oninput="rcEditIn(this)" aria-label="标注数值">
+            <button class="rc-btn ghost" type="button" onclick="rcRepick()">重新选两点</button>
+            <button class="rc-ico" type="button" onclick="rcDel()" aria-label="删除标注">×</button>
+            <button class="rc-ico" type="button" onclick="rcCloseEdit()" aria-label="关闭">×</button>
+          </div>
+          <div class="rc-edit-s">可填写「24 cm」等尺寸，清空显示像素。点击端点可单独调整。</div>
+        </div>
+        <div class="rc-list">
+          <div class="rc-list-h" id="rcListHead" onclick="rcToggleList()">标注列表 (0)</div>
+          <div class="rc-chips" id="rcList"></div>
+        </div>
+        <div class="rc-cv-foot">
+          <button class="rc-btn" type="button" onclick="rcDownload()">下载 PNG</button>
+          <button class="rc-btn ghost" type="button" onclick="rcRecog()" id="rcRecogBtn">重新识别</button>
+        </div>
+      </div>
     </div>`;
   }
   if (f.type === 'thumbChips'){
@@ -3749,6 +3941,8 @@ function setupPricing(p, cta){
 function bindFlowChips(){
   flowBody.querySelectorAll('.chips').forEach(group => {
     if (group.dataset.bound === '1') return;
+    /* 标尺三 tab 由专用逻辑 rcSetMode 接管，不走通用胶囊逻辑 */
+    if (group.classList.contains('rc-modes')) return;
     group.dataset.bound = '1';
     group.addEventListener('click', e => {
       const chip = e.target.closest('.chip');
@@ -3761,21 +3955,19 @@ function bindFlowChips(){
       if (group.dataset.summary === '1') updateChipsSum(group);
       if (group.dataset.rulerTypes === '1') syncRulerDims();
       if (group.dataset.fid) applyConds();
-      /* 标注方式切到「手绘标尺」→ 先校验商品图，再进入独立的手绘子页面 */
-      if (group.dataset.fid === 'rulerMode' && chipOnLabel('rulerMode') === '手绘标尺'){
-        if (!rulerUploadedThumb()){
-          /* 未上传：退回「智能生成」恢复下方字段，提示并定位到上传框 */
-          group.querySelectorAll('.chip').forEach((c, j) => c.classList.toggle('on', j === 0));
-          applyConds();
-          if (updateFooter) updateFooter();
-          toast('请先上传待标尺的商品图');
-          const box = flowBody.querySelector('.upload-box.tall') || flowBody.querySelector('.upload-box');
-          const g = box && box.closest('.f-group');
-          if (g) flowBody.scrollTop = g.offsetTop - 60;
-          return;
-        }
-        openRulerDraw();
-        return;
+      /* 目标花色：切换方式后更新下方说明行 */
+      if (group.dataset.modeTips === '1'){
+        const tips = (currentFlow && currentFlow.fields.find(x => x.id === group.dataset.fid) || {}).modeTips;
+        const tip = group.closest('.f-group').querySelector('.mode-tip');
+        if (tips && tip){ const k = [...group.querySelectorAll('.chip')].indexOf(chip); tip.textContent = tips[k] || ''; }
+      }
+      /* 预设色卡：点色卡即取消自定义；模板库已由内联 onclick 处理 */
+      if (group.classList.contains('swatch-chips')){
+        const hex = document.getElementById('swHex');
+        if (hex) hex.value = '';
+        swPreviewSet('');
+        const wrap = document.getElementById('scCustomWrap');
+        if (wrap) wrap.classList.remove('on');
       }
       if (updateFooter) updateFooter();
     });
@@ -3784,6 +3976,352 @@ function bindFlowChips(){
   applyConds();
   /* 首次渲染时按当前标尺类型生成参数输入框与单位 */
   if (flowBody.querySelector('.dims-box')) syncRulerDims();
+  /* 试穿试用 · 平台模板库首次渲染 */
+  if (flowBody.querySelector('#tplLib')) renderTplLib();
+  /* 商品换色 · 描述生成历史首次渲染 */
+  if (flowBody.querySelector('#dsSwatchList')) renderDsList();
+  /* AI标尺图 · 三 tab 画布首次渲染 */
+  if (flowBody.querySelector('#rcSvg')){ rcInit(); rcBindStage(); }
+}
+
+/* ---- 商品换色 · 预设色卡与自定义色号（预设色与自定义互斥，内嵌取色不弹系统面板） ---- */
+function swPreviewSet(v){
+  const pv = document.getElementById('swPreview');
+  if (pv) pv.style.background = /^#[0-9a-f]{6}$/i.test(v || '') ? v : '#fff';
+  document.querySelectorAll('.sc-dot').forEach(d => d.classList.toggle('on', d.dataset.c.toLowerCase() === (v || '').replace('#','').toLowerCase()));
+}
+function swMarkCustom(){
+  document.querySelectorAll('.swatch-chips .chip').forEach(c => c.classList.remove('on'));
+  const wrap = document.getElementById('scCustomWrap');
+  if (wrap) wrap.classList.add('on');
+}
+function swQuickPick(el){
+  const hex = document.getElementById('swHex');
+  if (!hex) return;
+  hex.value = el.dataset.c;
+  swPreviewSet('#' + el.dataset.c);
+  swMarkCustom();
+  if (updateFooter) updateFooter();
+}
+function swHexIn(el){
+  const raw = (el.value || '').trim().replace('#', '');
+  swPreviewSet(/^[0-9a-f]{6}$/i.test(raw) ? '#' + raw : '');
+  if (/^[0-9a-f]{6}$/i.test(raw)) swMarkCustom();
+  if (updateFooter) updateFooter();
+}
+
+/* ---- 商品换色 · 描述生成参考花色 ---- */
+const DS_PRESET = [
+  { d:'蓝白竖条纹', c:'#4a72b8' }, { d:'米色亚麻纹理', c:'#ddc9a8' },
+  { d:'焦糖棕格纹', c:'#9b6a43' }, { d:'莫兰迪蓝渐变', c:'#7a96ac' }, { d:'樱花粉波点', c:'#e7b7c5' },
+];
+let dsSwatches = [], dsSel = -1, dsGenBusy = false;
+function dsGenSwatch(){
+  if (dsGenBusy) return;
+  const ta = document.getElementById('dsDesc');
+  const desc = (ta && ta.value.trim()) || '蓝白竖条纹';
+  dsGenBusy = true;
+  const btn = document.querySelector('.ds-gen');
+  if (btn){ btn.classList.add('busy'); btn.textContent = '生成中…'; }
+  setTimeout(() => {
+    dsGenBusy = false;
+    if (btn){ btn.classList.remove('busy'); btn.textContent = '生成参考花色'; }
+    const seed = DS_PRESET[dsSwatches.length % DS_PRESET.length];
+    dsSwatches.unshift({ d: desc.length > 12 ? desc.slice(0, 12) + '…' : desc, c: seed.c, t: Date.now() });
+    dsSel = 0;
+    renderDsList();
+    toast('已生成参考花色，消耗 5 积分（原型演示）');
+  }, 700);
+}
+function dsArt(item){
+  const c = item.c;
+  return `<span class="ds-art" style="background:linear-gradient(135deg,${c},${c}cc)"></span>`;
+}
+function renderDsList(){
+  const box = document.getElementById('dsSwatchList');
+  if (!box) return;
+  if (!dsSwatches.length){
+    box.innerHTML = '<div class="ds-empty">还没有参考花色，输入描述后点击「生成参考花色」</div>';
+    return;
+  }
+  box.innerHTML = dsSwatches.map((s, i) => {
+    const d = new Date(s.t || Date.now());
+    const tm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    return `<div class="ds-item ${i === dsSel ? 'on' : ''}" onclick="dsSelect(${i})">
+      ${dsArt(s)}
+      <span class="ds-info"><b>${s.d}</b><small>${tm} · 已扣 5 积分</small></span>
+      <button type="button" class="ds-x" onclick="event.stopPropagation();dsDel(${i})" aria-label="删除">×</button>
+    </div>`;
+  }).join('');
+}
+function dsSelect(i){ dsSel = (dsSel === i ? -1 : i); renderDsList(); if (updateFooter) updateFooter(); }
+function dsDel(i){
+  dsSwatches.splice(i, 1);
+  if (dsSel === i) dsSel = -1; else if (dsSel > i) dsSel--;
+  renderDsList();
+  if (updateFooter) updateFooter();
+}
+
+/* ---- 试穿试用 · 平台模板库 ---- */
+const TPL_CATS = {
+  '上身试用':['儿童上衣1','儿童上衣2','儿童上衣3','医用器材1','医用器材2','单肩包1','单肩包2','双肩包3','双肩包4','女士上衣2','女式上衣1','女式上衣3'],
+  '下身试穿':['休闲裤1','牛仔裤1','半身裙1','运动裤1'],
+  '全身试穿':['连衣裙1','运动套装1','连体裤1','休闲套装1'],
+  '头部试戴':['鸭舌帽1','渔夫帽1','发箍1','安全帽1'],
+  '手持商品':['水杯1','手机1','吹风机1','保温壶1'],
+  '手臂试戴':['智能手表1','手链1','护腕1','手镯1'],
+  '耳部试戴':['耳环1','耳机1','耳钉1'],
+  '面部试戴':['眼镜1','太阳镜1','口罩1'],
+};
+let tplCat = '上身试用', tplSel = '';
+function tplAvatar(idx){
+  const pal = [['#f3ded2','#e7b9a1','#5a3c2e'],['#e5eaf5','#c4d0e6','#2f3b52'],['#f7e6d6','#d8b596','#4a3628'],['#e8f0e6','#bcd3bb','#3d4a3a']];
+  const p = pal[idx % pal.length];
+  const label = ['女','男','女','男'][idx % 4];
+  return `<svg viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg" aria-label="${label}模特示意">
+    <rect width="100" height="112" fill="${p[0]}"/>
+    <ellipse cx="50" cy="35" rx="19" ry="21" fill="${p[1]}"/>
+    <ellipse cx="50" cy="26" rx="20" ry="13" fill="${p[2]}"/>
+    <path d="M16 112c0-27 15-42 34-42s34 15 34 42z" fill="#fff" opacity=".92"/>
+    <rect x="40" y="54" width="20" height="14" rx="5" fill="${p[1]}"/>
+  </svg>`;
+}
+function renderTplLib(){
+  const tabs = document.getElementById('tplTabs');
+  const grid = document.getElementById('tplGrid');
+  if (!tabs || !grid) return;
+  tabs.innerHTML = Object.keys(TPL_CATS).map(c => `<button type="button" class="tpl-tab ${c === tplCat ? 'on' : ''}" onclick="tplSwitch('${c}')">${c}</button>`).join('');
+  grid.innerHTML = (TPL_CATS[tplCat] || []).map((n, i) => {
+    const key = tplCat + ' · ' + n;
+    return `<button type="button" class="tpl-card ${tplSel === key ? 'on' : ''}" onclick="tplPick('${key}')">
+      <span class="tpl-art">${tplAvatar(i)}</span>
+      <span class="tpl-name">${n}</span>
+      ${tplSel === key ? '<span class="tpl-tag">已选</span>' : ''}
+    </button>`;
+  }).join('');
+}
+function tplSwitch(c){ tplCat = c; tplSel = ''; renderTplLib(); if (updateFooter) updateFooter(); }
+function tplPick(key){ tplSel = (tplSel === key ? '' : key); renderTplLib(); if (updateFooter) updateFooter(); }
+
+/* ============ AI标尺图 · 三 tab + 内嵌标尺画布 ============
+   自动识别：出像素尺寸标签；按描述：解析带单位尺寸；手动标记：画布点选首尾端点。 */
+const RC_MODE_TIPS = {
+  '自动识别':'识别主体可见宽高，单位为像素。',
+  '按描述':'按带单位的尺寸描述生成标注，标签可编辑。',
+  '手动标记':'在画布点选起点和终点生成标尺线，可添加多条，点击端点可单独调整。',
+};
+const RC_POS = [
+  { x1:115, y1:250, x2:325, y2:250 },
+  { x1:340, y1:55,  x2:340, y2:250 },
+  { x1:145, y1:66,  x2:295, y2:66  },
+  { x1:96,  y1:92,  x2:96,  y2:232 },
+];
+let rcMode = '自动识别', rcAnno = { '自动识别':[], '按描述':[], '手动标记':[] };
+let rcSel = -1, rcPick = null, rcSeq = 1, rcListOpen = true, rcOrigOnly = false;
+function rcReset(){
+  rcMode = '自动识别';
+  rcAnno = { '自动识别':[
+    { name:'宽度', px:'656 px', custom:false, val:'', x1:RC_POS[0].x1, y1:RC_POS[0].y1, x2:RC_POS[0].x2, y2:RC_POS[0].y2 },
+    { name:'高度', px:'419 px', custom:false, val:'', x1:RC_POS[1].x1, y1:RC_POS[1].y1, x2:RC_POS[1].x2, y2:RC_POS[1].y2 },
+  ], '按描述':[], '手动标记':[] };
+  rcSel = -1; rcPick = null; rcSeq = 1; rcListOpen = true; rcOrigOnly = false;
+}
+function rcCur(){ return rcAnno[rcMode] || []; }
+function rcParseDesc(t){
+  const unit = /mm|毫米/i.test(t) ? 'mm' : (/inch|英寸/i.test(t) ? 'inch' : 'cm');
+  const names = { '长':'长度', '宽':'宽度', '高':'高度', '厚':'厚度' };
+  const keys = [], re = /(长度|宽度|高度|直径|周长|长|宽|高|厚)/g;
+  let m;
+  while ((m = re.exec(t))){ const k = names[m[1]] || m[1]; if (keys.indexOf(k) < 0) keys.push(k); }
+  const nums = t.match(/\d+(?:\.\d+)?/g) || [], out = [];
+  for (let i = 0; i < Math.min(keys.length, nums.length, 4); i++) out.push({ name:keys[i], val:nums[i] + ' ' + unit });
+  return out;
+}
+function rcDescAnnos(t){
+  return rcParseDesc(t).map((d, i) => {
+    const p = RC_POS[i];
+    return { name:d.name, px:'', custom:true, val:d.val, x1:p.x1, y1:p.y1, x2:p.x2, y2:p.y2 };
+  });
+}
+function rcVal(a){ return a.custom ? (a.val || a.px) : (a.px || ''); }
+function rcSvgEl(tag, attrs){
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  return e;
+}
+const RC_SAMPLE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330">
+  <rect width="440" height="330" fill="#f4f5f9"/>
+  <ellipse cx="220" cy="285" rx="105" ry="12" fill="#e2e5ee"/>
+  <rect x="135" y="255" width="170" height="22" rx="8" fill="#b9c0d0"/>
+  <path d="M150 100 Q150 88 162 88 H278 Q290 88 290 100 V250 Q290 258 282 258 H158 Q150 258 150 250 Z" fill="#fff" stroke="#c8cedd" stroke-width="2"/>
+  <ellipse cx="220" cy="88" rx="70" ry="12" fill="#e8ebf3" stroke="#c8cedd" stroke-width="2"/>
+  <rect x="210" y="68" width="20" height="16" rx="6" fill="#8891a8"/>
+  <path d="M290 130 Q330 125 335 155 Q338 175 315 180 L290 178 Z" fill="#fff" stroke="#c8cedd" stroke-width="2"/>
+  <path d="M150 120 Q105 120 105 165 Q105 210 150 210" fill="none" stroke="#c8cedd" stroke-width="9"/>
+  <rect x="175" y="160" width="90" height="7" rx="3.5" fill="#d6dbe8"/>
+</svg>`;
+function rcSyncImg(){
+  const img = document.getElementById('rcSvgImg');
+  const file = document.getElementById('rcCvFile');
+  const thumbs = rulerUploadedThumb();
+  let href = 'data:image/svg+xml,' + encodeURIComponent(RC_SAMPLE_SVG);
+  let label = '示例 · 电热水壶　1200 × 750 px';
+  const upSvg = thumbs && thumbs.querySelector('.u-thumb svg');
+  if (upSvg){ href = 'data:image/svg+xml,' + encodeURIComponent(upSvg.outerHTML); label = '已上传的商品图'; }
+  if (img) img.setAttribute('href', href);
+  if (file) file.textContent = label;
+}
+function rcRenderCanvas(){
+  const layer = document.getElementById('rcLayer');
+  const stage = document.getElementById('rcStage');
+  if (!layer) return;
+  while (layer.firstChild) layer.removeChild(layer.firstChild);
+  if (stage) stage.classList.toggle('plain', rcOrigOnly);
+  if (rcOrigOnly) return;
+  rcCur().forEach((a, i) => {
+    const col = (i === rcSel) ? '#5b21b6' : '#7c3aed';
+    const g = rcSvgEl('g', {});
+    g.appendChild(rcSvgEl('line', { x1:a.x1, y1:a.y1, x2:a.x2, y2:a.y2, stroke:col, 'stroke-width':2, 'stroke-linecap':'round' }));
+    const dx = a.x2 - a.x1, dy = a.y2 - a.y1, len = Math.sqrt(dx*dx + dy*dy) || 1;
+    const px = -dy/len*6, py = dx/len*6;
+    [[a.x1,a.y1],[a.x2,a.y2]].forEach((p, j) => {
+      g.appendChild(rcSvgEl('line', { x1:p[0]-px, y1:p[1]-py, x2:p[0]+px, y2:p[1]+py, stroke:col, 'stroke-width':2, 'stroke-linecap':'round' }));
+      const c = rcSvgEl('circle', { cx:p[0], cy:p[1], r:4.5, fill:'#fff', stroke:col, 'stroke-width':2, class:'rc-end' });
+      c.setAttribute('data-i', i); c.setAttribute('data-j', j); g.appendChild(c);
+    });
+    const txt = rcVal(a) || '—';
+    const w = Math.max(38, txt.length*7.2 + 14), h = 19, mx = (a.x1+a.x2)/2, my = (a.y1+a.y2)/2;
+    const tg = rcSvgEl('g', { class:'rc-tag' }); tg.setAttribute('data-i', i);
+    tg.appendChild(rcSvgEl('rect', { x:mx-w/2, y:my-h/2, width:w, height:h, rx:5, fill:col }));
+    const t = rcSvgEl('text', { x:mx, y:my+4, 'text-anchor':'middle', fill:'#fff', 'font-size':11, 'font-weight':700 });
+    t.textContent = txt; tg.appendChild(t); g.appendChild(tg); layer.appendChild(g);
+  });
+  if (rcPick && rcPick.start){
+    layer.appendChild(rcSvgEl('circle', { cx:rcPick.start.x, cy:rcPick.start.y, r:5, fill:'#fff', stroke:'#7c3aed', 'stroke-width':2 }));
+  }
+}
+function rcChipHTML(a, i){ return `<button type="button" class="rc-chip ${i === rcSel ? 'on' : ''}" onclick="rcSelect(${i})">${a.name} · ${rcVal(a) || '未标注'}</button>`; }
+function rcRenderChips(){
+  const A = rcCur();
+  const html = A.length ? A.map(rcChipHTML).join('') : `<span class="rc-empty">${rcMode === '手动标记' ? '尚未添加标尺' : '暂无标注'}</span>`;
+  const box = rcMode === '自动识别' ? document.getElementById('rcAutoChips')
+            : rcMode === '按描述' ? document.getElementById('rcDescChips')
+            : document.getElementById('rcManualChips');
+  if (box) box.innerHTML = html;
+  const list = document.getElementById('rcList');
+  if (list) list.innerHTML = html;
+  const head = document.getElementById('rcListHead');
+  if (head){ head.textContent = '标注列表 (' + A.length + ')'; head.classList.toggle('open', rcListOpen); if (list) list.style.display = rcListOpen ? '' : 'none'; }
+}
+function rcRenderEdit(){
+  const a = rcCur()[rcSel];
+  const box = document.getElementById('rcEdit');
+  if (!box) return;
+  if (!a){ box.style.display = 'none'; return; }
+  box.style.display = '';
+  const name = document.getElementById('rcEditName'), meta = document.getElementById('rcEditMeta'), val = document.getElementById('rcEditVal');
+  if (name) name.textContent = a.name;
+  if (meta) meta.textContent = a.custom ? '自定义尺寸' : '像素';
+  if (val){ val.value = a.custom ? (a.val || '') : ''; val.placeholder = a.px || (rcMode === '手动标记' ? '如 24 cm' : '—'); }
+}
+function rcRenderFoot(){
+  const btn = document.getElementById('rcRecogBtn');
+  if (btn) btn.textContent = rcMode === '手动标记' ? '清除全部' : '重新识别';
+  const pick = document.getElementById('rcPickTip'), title = document.getElementById('rcPickTitle');
+  if (pick){ pick.style.display = rcPick ? '' : 'none'; if (title) title.textContent = rcPick && rcPick.start ? '手动标记 · 选择终点' : '手动标记 · 选择起点'; }
+}
+function rcRenderAll(){ rcSyncImg(); rcRenderCanvas(); rcRenderChips(); rcRenderEdit(); rcRenderFoot(); }
+function rcInit(){
+  if (!document.getElementById('rcSvg')) return;
+  rcReset();
+  const modes = document.querySelectorAll('.rc-modes .chip');
+  modes.forEach((c, j) => { c.classList.toggle('on', j === 0); c.onclick = () => rcSetMode(c.textContent.trim()); });
+  const desc = document.getElementById('rcDesc');
+  if (desc) desc.value = '长宽高 30 × 20 × 10 cm';
+  rcAnno['按描述'] = rcDescAnnos(desc ? desc.value : '');
+  rcRenderAll();
+}
+function rcSetMode(m){
+  if (rcMode === m) return;
+  rcMode = m; rcSel = -1; rcPick = null;
+  const modes = document.querySelectorAll('.rc-modes .chip');
+  modes.forEach(c => c.classList.toggle('on', c.textContent.trim() === m));
+  const hint = document.getElementById('rcHint');
+  if (hint) hint.textContent = RC_MODE_TIPS[m] || '';
+  ['自动识别','按描述','手动标记'].forEach((k, j) => {
+    const p = document.getElementById(['rcPaneAuto','rcPaneDesc','rcPaneManual'][j]);
+    if (p) p.style.display = k === m ? '' : 'none';
+  });
+  rcRenderAll();
+}
+function rcDescIn(){
+  const desc = document.getElementById('rcDesc');
+  rcAnno['按描述'] = rcDescAnnos(desc ? desc.value : '');
+  rcSel = -1; rcRenderAll();
+}
+function rcSelect(i){ rcSel = (i === rcSel ? -1 : i); rcPick = null; rcRenderAll(); }
+function rcCloseEdit(){ rcSel = -1; rcRenderAll(); }
+function rcEditIn(el){
+  const a = rcCur()[rcSel];
+  if (!a) return;
+  a.val = (el.value || '').trim(); a.custom = !!a.val;
+  const meta = document.getElementById('rcEditMeta');
+  if (meta) meta.textContent = a.custom ? '自定义尺寸' : '像素';
+  rcRenderCanvas(); rcRenderChips();
+}
+function rcRepick(){ if (rcSel < 0) return; rcPick = { mode:'repick', idx:rcSel, start:null }; rcRenderFoot(); }
+function rcDel(){ if (rcSel < 0) return; rcCur().splice(rcSel, 1); rcSel = -1; rcRenderAll(); }
+function rcCancelPick(){ rcPick = null; rcRenderFoot(); rcRenderCanvas(); }
+function rcToggleList(){ rcListOpen = !rcListOpen; rcRenderChips(); }
+function rcOrigToggle(){
+  rcOrigOnly = !rcOrigOnly;
+  const btn = document.querySelector('.rc-mini');
+  if (btn) btn.textContent = rcOrigOnly ? '返回标注' : '原图预览';
+  rcRenderCanvas();
+}
+function rcDownload(){ toast(rcCur().length ? '标注图已下载到本地（PNG，原型演示）' : '请先生成标注'); }
+function rcRecog(){
+  if (rcMode === '手动标记'){ rcAnno['手动标记'] = []; rcSel = -1; rcRenderAll(); toast('已清除全部标尺'); return; }
+  if (rcMode === '按描述'){ const d = document.getElementById('rcDesc'); rcAnno['按描述'] = rcDescAnnos(d ? d.value : ''); }
+  else rcAnno['自动识别'] = [
+    { name:'宽度', px:'656 px', custom:false, val:'', x1:RC_POS[0].x1, y1:RC_POS[0].y1, x2:RC_POS[0].x2, y2:RC_POS[0].y2 },
+    { name:'高度', px:'419 px', custom:false, val:'', x1:RC_POS[1].x1, y1:RC_POS[1].y1, x2:RC_POS[1].x2, y2:RC_POS[1].y2 },
+  ];
+  rcSel = -1; rcPick = null; rcRenderAll(); toast('已重新识别并生成标注');
+}
+function rcPt(ev){
+  const svg = document.getElementById('rcSvg');
+  const r = svg.getBoundingClientRect();
+  return { x:Math.max(0, Math.min(440, (ev.clientX - r.left) / r.width * 440)),
+           y:Math.max(0, Math.min(330, (ev.clientY - r.top) / r.height * 330)) };
+}
+function rcApplyPoint(p){
+  if (!rcPick) return;
+  if (rcPick.mode === 'repick'){
+    const a = rcCur()[rcPick.idx];
+    if (a){ a.x1 = rcPick.start.x; a.y1 = rcPick.start.y; a.x2 = p.x; a.y2 = p.y; a.custom = false; a.val = ''; a.px = ''; }
+    rcSel = rcPick.idx; rcPick = null; rcRenderAll(); return;
+  }
+  if (!rcPick.start){ rcPick.start = p; rcRenderFoot(); rcRenderCanvas(); return; }
+  const s = rcPick.start, dx = p.x - s.x, dy = p.y - s.y;
+  if (dx*dx + dy*dy < 100){ toast('两点距离过短，请重新选点'); return; }
+  rcCur().push({ name:'标尺 ' + (rcSeq++), px:'', custom:false, val:'', x1:s.x, y1:s.y, x2:p.x, y2:p.y });
+  rcSel = rcCur().length - 1; rcPick = { mode:'new', start:null }; rcRenderAll();
+}
+function rcBindStage(){
+  const svg = document.getElementById('rcSvg');
+  if (!svg || svg.dataset.bound) return;
+  svg.dataset.bound = '1';
+  svg.addEventListener('pointerdown', ev => {
+    const tag = ev.target.closest ? ev.target.closest('.rc-tag') : null;
+    if (tag){ rcSelect(+tag.getAttribute('data-i')); return; }
+    const end = ev.target.closest ? ev.target.closest('.rc-end') : null;
+    if (end){ rcPick = { mode:'repick', idx:+end.getAttribute('data-i'), start:null }; rcSel = rcPick.idx; rcRenderFoot(); rcRenderCanvas(); return; }
+    if (rcOrigOnly) return;
+    if (rcMode !== '手动标记' && !rcPick){ rcSel = -1; rcRenderAll(); return; }
+    if (!rcPick) rcPick = { mode:'new', start:null };
+    rcApplyPoint(rcPt(ev));
+  });
 }
 
 /* ============ 现场实时传译（在线翻译） ============
@@ -5158,6 +5696,8 @@ function markUpload(count){
   const g = box.closest('.f-group');
   const cnt = g && g.querySelector('.f-cnt');
   if (cnt) cnt.textContent = cnt.textContent.replace(/\d+(?=\/)/, Math.min(count, 99));
+  /* AI标尺图：上传后同步画布里的商品图 */
+  if (document.getElementById('rcSvg') && rcSyncImg) rcSyncImg();
 }
 function goCropIfNeeded(){
   if (currentFlow && currentFlow.tabs && flowTabIdx === 0) openCrop();
