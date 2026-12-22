@@ -1378,6 +1378,93 @@
   .lg-amt.plus{color:#8b5cf6}
   .lg-foot{text-align:center;font-size:11.5px;color:#a8adba;padding:18px 0 4px}
 
+  /* ============ 每日签到打卡活动页 ============ */
+  .screen.is-checkin{background:linear-gradient(180deg,#f4f1ff 0%,#f7f8ff 34%,#fff 100%)}
+  .checkin-scroll{
+    flex:1;overflow-y:auto;padding:12px var(--pad-x) calc(104px + env(safe-area-inset-bottom));
+    -webkit-overflow-scrolling:touch;
+  }
+  .checkin-scroll::-webkit-scrollbar{display:none}
+  .ci-hero{
+    position:relative;min-height:146px;border-radius:18px;overflow:hidden;padding:16px;
+    background:linear-gradient(135deg,#7b6cf6 0%,#5b6cf7 48%,#a273f4 100%);
+    box-shadow:0 8px 24px rgba(91,108,247,.24);color:#fff;display:flex;align-items:flex-end;
+  }
+  .ci-hero::before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;top:-112px;right:-66px;
+    background:radial-gradient(circle,rgba(255,255,255,.34),transparent 68%)}
+  .ci-hero::after{content:"";position:absolute;width:150px;height:90px;border-radius:50%;bottom:-58px;right:-24px;
+    background:rgba(255,255,255,.12);transform:rotate(-16deg)}
+  .ci-mascot{position:absolute;left:-8px;bottom:-10px;width:116px;height:116px;object-fit:contain;
+    filter:drop-shadow(0 6px 10px rgba(48,36,110,.28))}
+  .ci-hero-copy{position:relative;margin-left:96px;padding-bottom:4px}
+  .ci-kicker{font-size:9px;font-weight:700;letter-spacing:1.6px;opacity:.72}
+  .ci-hero h1{font-size:22px;font-weight:800;letter-spacing:-.6px;margin-top:5px;line-height:1.15;text-shadow:0 2px 8px rgba(50,36,120,.24)}
+  .ci-hero p{font-size:12.5px;margin-top:7px;opacity:.94}
+  .ci-spark{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.9;box-shadow:0 0 8px rgba(255,255,255,.8)}
+  .ci-spark.a{top:26px;right:54px}.ci-spark.b{top:58px;right:24px;width:4px;height:4px}.ci-spark.c{bottom:38px;right:76px;width:5px;height:5px}
+  .ci-stats{display:flex;align-items:center;gap:9px;margin-top:12px;padding:13px 12px;background:#fff;border-radius:14px;box-shadow:var(--shadow-card)}
+  .cis-item{flex:none;text-align:center;min-width:58px}
+  .cis-item b{display:block;font-size:19px;line-height:1;letter-spacing:-.4px;color:#4a37ad}
+  .cis-item span{display:block;font-size:10px;color:var(--text-3);margin-top:5px}
+  .cis-sep{width:1px;height:30px;background:var(--line);flex:none}
+  .cis-goal{flex:1;min-width:0}
+  .ci-goal-t{font-size:10.5px;color:#6b5bd2;font-weight:600;line-height:1.4}
+  .cis-bar{display:flex;gap:3px;margin-top:7px}
+  .cis-bar i{height:5px;flex:1;border-radius:3px;background:#e9e7f5;transition:background .2s ease}
+  .cis-bar i.on{background:linear-gradient(90deg,#9a8bf8,#5b6cf7)}
+  .ci-card{margin-top:12px;padding:var(--pad-card);background:#fff;border-radius:16px;box-shadow:var(--shadow-card)}
+  .ci-card-head{display:flex;align-items:center;gap:8px}
+  .ci-nav{width:28px;height:28px;flex:none;border:none;border-radius:9px;background:#f4f4fa;color:#6b6f82;
+    font-size:18px;line-height:1;cursor:pointer}
+  .ci-nav:disabled{opacity:.32;cursor:default}
+  .ci-month{flex:1;font-size:14.5px;font-weight:700}
+  .ci-only{font-size:10px;color:#8b7bf5;background:#f2efff;border-radius:10px;padding:4px 7px;white-space:nowrap}
+  .ci-week,.ci-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .ci-week{margin-top:12px}
+  .ci-week span{text-align:center;font-size:10.5px;color:var(--text-3);padding:3px 0}
+  .ci-grid{margin-top:4px}
+  .ci-day{position:relative;height:38px;border:0;border-radius:9px;background:#f4f5f9;color:#b2b6c4;
+    font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:default}
+  .ci-day.blank{background:transparent}
+  .ci-day.done{background:linear-gradient(135deg,#9a8bf8,#6b6cf5);color:#fff;box-shadow:0 3px 8px rgba(107,108,245,.22)}
+  .ci-day.today{background:#fff;border:1.5px solid #7c6bf0;color:#6c5ce7;cursor:pointer}
+  .ci-day.today::after{content:"";position:absolute;top:4px;right:4px;width:5px;height:5px;border-radius:50%;background:#8b7bf5}
+  .ci-day.passed{background:#f7f7fa;color:#9aa0ae}
+  .ci-badge{position:absolute;top:-5px;right:-3px;background:#ff7a59;color:#fff;font-size:8px;line-height:1;
+    padding:2px 4px;border-radius:6px;font-style:normal}
+  .ci-legend{display:flex;align-items:center;gap:14px;margin-top:11px;font-size:10.5px;color:var(--text-3)}
+  .ci-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+  .ci-dot.done{background:#7c6bf0}.ci-dot.today{background:#fff;border:1.5px solid #7c6bf0}.ci-dot.off{background:#e6e8ee}
+  .ci-reward{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:14px;
+    background:linear-gradient(135deg,#fff7e6,#fff1f6);border:1px solid #ffe2c4}
+  .cir-ico{width:38px;height:38px;border-radius:12px;background:#fff;color:#f59e0b;flex:none;
+    display:flex;align-items:center;justify-content:center}
+  .cir-main{flex:1;min-width:0}
+  .cir-main b{display:block;font-size:12.5px}
+  .cir-main span{display:block;font-size:18px;font-weight:800;color:#e2663d;margin-top:2px}
+  .cir-tip{font-size:10px;color:#a8794f;text-align:right;line-height:1.5}
+  .ci-rules-h{font-size:13.5px;font-weight:700;margin-bottom:8px}
+  .ci-rules ul{padding-left:16px;color:var(--text-2);font-size:11.5px;line-height:1.85}
+  .ci-rules li::marker{color:#8b7bf5}
+  .ci-foot{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:10px var(--pad-x) calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(255,255,255,0),#fff 34%)}
+  .ci-cta{width:100%;height:46px;border:0;border-radius:23px;color:#fff;font-size:15px;font-weight:700;
+    background:linear-gradient(135deg,#ff7a9c,#ff5e7e 46%,#8b6cf6);box-shadow:0 8px 20px rgba(255,94,126,.28);
+    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:transform .14s ease}
+  .ci-cta:active{transform:scale(.98)}
+  .ci-cta.done{background:linear-gradient(135deg,#dcd6f7,#bdb4ea);box-shadow:none;color:#6b6488}
+  .ci-cta .cta-cost{font-size:12px;font-weight:700;background:rgba(255,255,255,.22);padding:3px 8px;border-radius:10px}
+  .ci-cta.done .ci-state{font-size:11px;font-weight:500;opacity:.78}
+  .checkin-screen.celebrate .ci-hero{animation:ciPop .58s ease}
+  @keyframes ciPop{0%{transform:scale(1)}45%{transform:scale(1.018)}100%{transform:scale(1)}}
+  .cal-entry{width:100%;display:flex;align-items:center;gap:10px;text-align:left;margin-top:10px;padding:11px 12px;
+    border:1px solid #e6e2ff;border-radius:14px;background:linear-gradient(135deg,#f6f3ff,#eef4ff);cursor:pointer}
+  .cal-entry .ce-ico{width:36px;height:36px;border-radius:10px;background:#fff;color:#7c6bf0;flex:none;
+    display:flex;align-items:center;justify-content:center}
+  .ce-body{flex:1;min-width:0}
+  .ce-body b{display:block;font-size:13.5px}
+  .ce-body small{display:block;font-size:11px;color:var(--text-2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
   /* ============ Toast ============ */
   .toast{
     position:absolute;left:50%;bottom:110px;transform:translateX(-50%) translateY(8px);
@@ -2442,6 +2529,77 @@
     <div class="ledger-scroll" id="ledgerBody"></div>
   </section>
 
+  <!-- 每日签到打卡活动页 -->
+  <section class="screen is-checkin checkin-screen" id="checkinScreen">
+    <header class="topbar">
+      <button class="icon-btn" aria-label="返回" onclick="backFromCheckin()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="title">每日签到打卡</div>
+      <button class="history-btn text-only" onclick="toast('签到记录（原型演示）')">签到记录</button>
+    </header>
+    <div class="checkin-scroll" id="checkinBody">
+      <div class="ci-hero">
+        <img class="ci-mascot" src="assets/jibao-face.png" alt="集宝">
+        <span class="ci-spark a"></span><span class="ci-spark b"></span><span class="ci-spark c"></span>
+        <div class="ci-hero-copy">
+          <div class="ci-kicker">DAILY CHECK-IN</div>
+          <h1>每日签到打卡</h1>
+          <p>连续签到 · 领更多积分</p>
+        </div>
+      </div>
+
+      <div class="ci-stats">
+        <div class="cis-item"><b id="ciTotal">7,300</b><span>累计积分</span></div>
+        <div class="cis-sep"></div>
+        <div class="cis-item"><b id="ciStreak">22</b><span>连续打卡</span></div>
+        <div class="cis-sep"></div>
+        <div class="cis-goal">
+          <div class="ci-goal-t" id="ciGoalText">再连签 2 天，额外 +200 积分</div>
+          <div class="cis-bar" id="ciBar"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+
+      <div class="ci-card">
+        <div class="ci-card-head">
+          <button class="ci-nav" id="ciPrev" onclick="ciMonth(-1)" aria-label="上个月">‹</button>
+          <div class="ci-month" id="ciMonthTxt">2026年12月</div>
+          <button class="ci-nav" id="ciNext" onclick="ciMonth(1)" aria-label="下个月" disabled>›</button>
+          <span class="ci-only">仅今日可打卡</span>
+        </div>
+        <div class="ci-week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+        <div class="ci-grid" id="ciGrid"></div>
+        <div class="ci-legend">
+          <span><i class="ci-dot done"></i>已打卡</span>
+          <span><i class="ci-dot today"></i>今日</span>
+          <span><i class="ci-dot off"></i>未打卡</span>
+        </div>
+      </div>
+
+      <div class="ci-reward">
+        <span class="cir-ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1.5"/><path d="M5 13v7h14v-7M12 8v12M12 8S10.5 4 8 4s-2.5 4 0 4h4zM12 8s1.5-4 4-4 2.5 4 0 4h-4z"/></svg>
+        </span>
+        <div class="cir-main"><b>每日签到可获得</b><span>+200 积分</span></div>
+        <div class="cir-tip">连签 3 天 +200<br>连签 7 天 +500</div>
+      </div>
+
+      <div class="ci-card ci-rules">
+        <div class="ci-rules-h">签到规则</div>
+        <ul>
+          <li>每日限打卡 1 次，当日有效。</li>
+          <li>每日 0 点重置，仅当日可打卡。</li>
+          <li>断签后连续天数重新计算。</li>
+          <li>连续打卡每满 3 天，额外 +200 积分。</li>
+          <li>连续打卡每满 7 天，额外 +500 积分。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ci-foot">
+      <button class="ci-cta" id="ciCta" onclick="checkinNow()">立即打卡 <span class="cta-cost">+200</span></button>
+    </div>
+  </section>
+
   <!-- 充值中心页 -->
   <section class="screen" id="chargeScreen">
     <header class="topbar">
@@ -2542,6 +2700,17 @@
         一键领取
       </button>
     </div>
+
+    <button class="cal-entry" onclick="openCheckin()" aria-label="打开打卡日历">
+      <span class="ce-ico">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18"/><path d="M8 14l2 2 4-4"/></svg>
+      </span>
+      <span class="ce-body">
+        <b>打卡日历</b>
+        <small id="ceSub">连续打卡 22 天 · 再签 2 天额外 +200</small>
+      </span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8b90a0" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
   </div>
 
   <!-- 支付方式弹层 -->
@@ -6000,6 +6169,9 @@ function closeHdMenu(){
 const creditSheet = document.getElementById('creditSheet');
 let credits = 84;
 let claimed = false;
+let ciCumulative = 7300;   // 活动页展示的累计积分（含签到奖励）
+let ciStreak = 22;         // 连续打卡天数
+let ciMonthOffset = 0;     // 0 本月，-1 上个月
 
 /* ================= 积分明细 ================= */
 /* ico: video 视频 / img 图片 / sign 签到 / mail 系统发放 */
@@ -6088,12 +6260,97 @@ function claimCredits(){
   if (claimed){ toast('今天已经领过了，明天再来'); return; }
   claimed = true;
   credits += 200;
+  ciCumulative += 200;
+  ciStreak += 1;
   LEDGER.unshift({ ico:'sign', t:'每日签到领取', time:nowStr(), st:'', amt:200 });
   syncCredits();
   const btn = document.getElementById('signinBtn');
   if (btn){ btn.classList.add('done'); btn.innerHTML = '今日已领'; }
   if (document.getElementById('ledgerScreen').classList.contains('active')) renderLedger();
+  ciSyncEntry();
+  if (document.getElementById('checkinScreen').classList.contains('active')) ciRender();
   toast('+200 积分已到账');
+}
+
+/* ================= 每日签到打卡活动页 ================= */
+function ciViewDate(){
+  const d = new Date();
+  d.setDate(1);
+  d.setMonth(d.getMonth() + ciMonthOffset);
+  return d;
+}
+function ciNeedDays(){
+  return ciStreak % 3 === 0 ? 3 : 3 - (ciStreak % 3);
+}
+function ciSyncEntry(){
+  const sub = document.getElementById('ceSub');
+  if (sub) sub.textContent = `连续打卡 ${ciStreak} 天 · 再签 ${ciNeedDays()} 天额外 +200`;
+}
+function openCheckin(){
+  closeOverlays();
+  ciRender();
+  showScreen(document.getElementById('checkinScreen'));
+  const body = document.getElementById('checkinBody');
+  if (body) body.scrollTop = 0;
+}
+function backFromCheckin(){
+  showScreen(homeScreen);
+  openCredits();
+}
+function ciMonth(delta){
+  /* 只允许回看历史，当前月为上限 */
+  ciMonthOffset = Math.min(0, ciMonthOffset + delta);
+  ciRender();
+}
+function ciRender(){
+  const v = ciViewDate(), y = v.getFullYear(), m = v.getMonth() + 1;
+  const today = new Date(), isCur = ciMonthOffset === 0;
+  const monthTxt = document.getElementById('ciMonthTxt');
+  if (monthTxt) monthTxt.textContent = `${y}年${m}月`;
+  const next = document.getElementById('ciNext');
+  if (next) next.disabled = ciMonthOffset >= 0;
+  const total = document.getElementById('ciTotal');
+  if (total) total.textContent = ciCumulative.toLocaleString();
+  const streak = document.getElementById('ciStreak');
+  if (streak) streak.textContent = ciStreak;
+  const need = ciNeedDays();
+  const goal = document.getElementById('ciGoalText');
+  if (goal) goal.textContent = `再连签 ${need} 天，额外 +200 积分`;
+  const bar = document.getElementById('ciBar');
+  if (bar){
+    const filled = Math.round((ciStreak % 3) / 3 * 5);
+    [...bar.children].forEach((el, i) => el.classList.toggle('on', i < filled));
+  }
+  const grid = document.getElementById('ciGrid');
+  if (grid){
+    const first = (new Date(y, m - 1, 1).getDay() + 6) % 7; /* 周一为首列 */
+    const days = new Date(y, m, 0).getDate();
+    const badges = { 3:'+200', 7:'+500' };
+    let html = '';
+    for (let i = 0; i < first; i++) html += '<span class="ci-day blank"></span>';
+    for (let d = 1; d <= days; d++){
+      const done = isCur && (d < today.getDate() || (d === today.getDate() && claimed));
+      const isToday = isCur && d === today.getDate();
+      const cls = ['ci-day', done ? 'done' : '', isToday ? 'today' : '', (!done && d < today.getDate()) ? 'passed' : ''].join(' ');
+      const badge = done && badges[d] ? `<i class="ci-badge">${badges[d]}</i>` : '';
+      html += `<button type="button" class="${cls}"${isToday ? ' onclick="checkinNow()"' : ''} aria-label="${y}年${m}月${d}日">${d}${badge}</button>`;
+    }
+    grid.innerHTML = html;
+  }
+  const cta = document.getElementById('ciCta');
+  if (cta){
+    cta.className = 'ci-cta' + (claimed ? ' done' : '');
+    cta.innerHTML = claimed ? '今日已打卡 <span class="ci-state">明日再来</span>' : '立即打卡 <span class="cta-cost">+200</span>';
+  }
+  ciSyncEntry();
+}
+function checkinNow(){
+  if (claimed){ toast('今天已打卡，明天再来'); return; }
+  claimCredits();
+  toast('打卡成功，+200 积分已到账');
+  const scr = document.getElementById('checkinScreen');
+  scr.classList.add('celebrate');
+  setTimeout(() => scr.classList.remove('celebrate'), 600);
 }
 
 /* ================= 充值中心 ================= */
