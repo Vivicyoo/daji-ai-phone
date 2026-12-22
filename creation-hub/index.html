@@ -3591,7 +3591,7 @@ function fieldHTML(f, i){
       </div>
     </div>`;
   }
-  /* AI标尺图 · 标注方式三 tab + 内嵌标尺画布 */
+  /* AI标尺图 · 标注方式三 tab；手动标记进入独立手绘子页面 */
   if (f.type === 'rulercanvas'){
     const MODES = ['自动识别','按描述','手动标记'];
     return `${groupOpen(f, i)}
@@ -3612,9 +3612,9 @@ function fieldHTML(f, i){
         <div class="rc-chips" id="rcDescChips"></div>
       </div>
       <div class="rc-pane" id="rcPaneManual" style="display:none">
-        <div class="rc-sub-t">标尺清单</div>
-        <div class="f-note">在下方画布点选起点和终点生成标尺线，可添加多条；点击端点可单独调整。</div>
-        <div class="rc-chips" id="rcManualChips"></div>
+        <div class="rc-sub-t">手动标尺</div>
+        <div class="f-note">在独立页面添加标尺线、拖动首尾端点并填写数值，完成后返回。</div>
+        <button class="rc-btn" type="button" style="margin-top:10px" onclick="rcOpenDraw()">进入手绘标尺</button>
       </div>
       <div class="rc-canvas" id="rcCanvas">
         <div class="rc-cv-head">
@@ -4103,12 +4103,12 @@ function renderTplLib(){
 function tplSwitch(c){ tplCat = c; tplSel = ''; renderTplLib(); if (updateFooter) updateFooter(); }
 function tplPick(key){ tplSel = (tplSel === key ? '' : key); renderTplLib(); if (updateFooter) updateFooter(); }
 
-/* ============ AI标尺图 · 三 tab + 内嵌标尺画布 ============
-   自动识别：出像素尺寸标签；按描述：解析带单位尺寸；手动标记：画布点选首尾端点。 */
+/* ============ AI标尺图 · 三 tab；手动标记走独立手绘子页面 ============
+   自动识别：出像素尺寸标签；按描述：解析带单位尺寸；手动标记：进入子页面画标尺线。 */
 const RC_MODE_TIPS = {
   '自动识别':'识别主体可见宽高，单位为像素。',
   '按描述':'按带单位的尺寸描述生成标注，标签可编辑。',
-  '手动标记':'在画布点选起点和终点生成标尺线，可添加多条，点击端点可单独调整。',
+  '手动标记':'进入独立页面手动添加标尺线与数值，完成后返回。',
 };
 const RC_POS = [
   { x1:115, y1:250, x2:325, y2:250 },
@@ -4241,8 +4241,23 @@ function rcInit(){
   rcAnno['按描述'] = rcDescAnnos(desc ? desc.value : '');
   rcRenderAll();
 }
+/* 手绘子页面依赖已上传的商品图：未上传则提示并定位上传框 */
+function rcNeedUpload(){
+  if (rulerUploadedThumb()) return false;
+  toast('请先上传待标尺的商品图');
+  const box = flowBody.querySelector('.upload-box.tall') || flowBody.querySelector('.upload-box');
+  const g = box && box.closest('.f-group');
+  if (g) flowBody.scrollTop = g.offsetTop - 60;
+  return true;
+}
+function rcOpenDraw(){
+  if (rcNeedUpload()) return false;
+  openRulerDraw();
+  return true;
+}
 function rcSetMode(m){
-  if (rcMode === m) return;
+  if (rcMode === m && m !== '手动标记') return;
+  if (m === '手动标记' && rcNeedUpload()) return;
   rcMode = m; rcSel = -1; rcPick = null;
   const modes = document.querySelectorAll('.rc-modes .chip');
   modes.forEach(c => c.classList.toggle('on', c.textContent.trim() === m));
@@ -4252,6 +4267,10 @@ function rcSetMode(m){
     const p = document.getElementById(['rcPaneAuto','rcPaneDesc','rcPaneManual'][j]);
     if (p) p.style.display = k === m ? '' : 'none';
   });
+  /* 手动标记不在主表单画布内操作，画布仅服务自动识别与按描述 */
+  const cv = document.getElementById('rcCanvas');
+  if (cv) cv.style.display = m === '手动标记' ? 'none' : '';
+  if (m === '手动标记'){ rcOpenDraw(); return; }
   rcRenderAll();
 }
 function rcDescIn(){
@@ -4316,6 +4335,7 @@ function rcBindStage(){
     const tag = ev.target.closest ? ev.target.closest('.rc-tag') : null;
     if (tag){ rcSelect(+tag.getAttribute('data-i')); return; }
     const end = ev.target.closest ? ev.target.closest('.rc-end') : null;
+    if (rcMode === '手动标记') return; /* 手动画线只在独立子页面进行 */
     if (end){ rcPick = { mode:'repick', idx:+end.getAttribute('data-i'), start:null }; rcSel = rcPick.idx; rcRenderFoot(); rcRenderCanvas(); return; }
     if (rcOrigOnly) return;
     if (rcMode !== '手动标记' && !rcPick){ rcSel = -1; rcRenderAll(); return; }
@@ -4642,13 +4662,21 @@ function bindRulerUnit(){
   });
 }
 function backFromDraw(){
-  /* 手绘流程在子页面独立完成，返回表单时恢复到「智能生成」 */
-  const g = flowBody.querySelector('.chips[data-fid="rulerMode"]');
-  if (g){
-    g.querySelectorAll('.chip').forEach((c, j) => c.classList.toggle('on', j === 0));
-    applyConds();
-    if (updateFooter) updateFooter();
-  }
+  /* 手绘流程在子页面独立完成；返回表单时回到「自动识别」，不残留内嵌手动画布 */
+  rcMode = '自动识别'; rcSel = -1; rcPick = null; rcOrigOnly = false;
+  const modes = document.querySelectorAll('.rc-modes .chip');
+  modes.forEach((c, j) => c.classList.toggle('on', j === 0));
+  const hint = document.getElementById('rcHint');
+  if (hint) hint.textContent = RC_MODE_TIPS['自动识别'];
+  ['rcPaneAuto','rcPaneDesc','rcPaneManual'].forEach((id, j) => {
+    const p = document.getElementById(id);
+    if (p) p.style.display = j === 0 ? '' : 'none';
+  });
+  const cv = document.getElementById('rcCanvas');
+  if (cv) cv.style.display = '';
+  const origBtn = document.querySelector('.rc-mini');
+  if (origBtn) origBtn.textContent = '原图预览';
+  rcRenderAll();
   showScreen(flowScreen);
 }
 /* 线段数据：s / e 为首尾端点（画布百分比坐标），text 为该段实测数值 */
