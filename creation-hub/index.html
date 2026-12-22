@@ -1925,6 +1925,7 @@
   .ls-lang{font-size:11.5px;color:#8fa5de;margin-top:6px}
   /* 胶囊下方随选项切换的说明行 */
   .mode-tip{margin-top:8px}
+  .mode-tip:empty{display:none}
   /* 商品换色 · 预设色卡 */
   .chips.swatch-chips{display:flex;flex-wrap:wrap;gap:8px}
   .swatch-chips .chip{
@@ -3006,13 +3007,13 @@ const FLOWS = {
     { type:'upload', label:'我的模特图', sub:true, cond:{ id:'modelRef', is:'上传我的模特图' }, uploadText:'上传模特图',
       hint:'上传模特半身 / 全身照，正面直立效果最佳；支持 JPG/JPEG/PNG 格式，单张不超过 25MB，尺寸不小于 300px' },
   ]},
-  '商品智能换色': { title:'商品换色', intro:'指定目标花色，精准替换商品表面', cta:'开始处理',
+  '商品智能换色': { title:'商品换色', intro:'指定目标花色，精准替换商品表面', cta:'开始处理', consent:false,
     pricing:{ price:8, unit:'张', count:()=>1 },
     fields:[
     { type:'upload', label:'商品图片', required:true, count:'（0/1张）', tall:true, uploadText:'上传图片',
       hint:'支持 JPG/JPEG/PNG 格式，单张不超过 25MB，尺寸不小于 300px' },
     { type:'chips', label:'目标花色', id:'colorMode', required:true, default:1,
-      options:['选择参考图','选择色卡','描述生成'], modeTips:['上传花色或纹理参考图，AI 将其花色迁移至商品','选取色卡，AI 据此替换商品花色','输入描述生成参考花色，选定后应用于商品'] },
+      options:['选择参考图','选择色卡','描述生成'], modeTips:['上传花色或纹理参考图，AI 将其花色迁移至商品','','输入描述生成参考花色，选定后应用于商品'] },
     { type:'upload', label:'花色参考图', sub:true, cond:{ id:'colorMode', is:'选择参考图' }, uploadText:'上传花色参考图',
       hint:'支持 JPG/JPEG/PNG 格式，单张不超过 25MB，尺寸不小于 300px' },
     { type:'swatches', label:'预设色卡', sub:true, cond:{ id:'colorMode', is:'选择色卡' } },
@@ -3550,7 +3551,6 @@ function fieldHTML(f, i){
     ];
     return `${groupOpen(f, i)}
       ${stepHead(f, i)}
-      <div class="f-note">选取色卡，AI 据此替换商品花色</div>
       <div class="chips swatch-chips" data-multi="0" data-label="${f.label}">
         ${COLORS.map(o => `<span class="chip"><i class="cdot" style="background:${o.c}"></i>${o.n}</span>`).join('')}
       </div>
