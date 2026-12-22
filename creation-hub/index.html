@@ -612,6 +612,13 @@
     background:rgba(255,255,255,.22);border-radius:12px;padding:2px 9px;
     font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:2px;
   }
+  .cta-bar.info-pill{gap:9px}
+  .cta-bar.info-pill .ff-info{
+    align-self:flex-start;background:#fff3df;color:#c47b36;border-radius:10px 10px 10px 3px;
+    padding:5px 10px;font-size:11.5px;font-weight:600;line-height:1.2;
+  }
+  .cta-bar.info-pill .ff-info b{color:#b46924;font-weight:700}
+  .cta-bar.info-pill .cta{background:linear-gradient(90deg,#3b82f6 0%,#8b5cf6 52%,#ec4899 100%)}
 
   /* ============ 通用工具页（多语言翻译/商机选品/出海贸易/店铺经营） ============ */
   .flow-scroll{
@@ -679,7 +686,9 @@
   .thumbs .th-art svg{display:block;width:100%;height:auto}
   .thumbs .th-lb{display:block;padding:0 1px}
   /* 上传框：说明文字置顶 + 加高（商品图片这类只传 1 张的主素材） */
-  .upload-box.tall{min-height:150px;justify-content:flex-start;padding:11px 12px 12px;gap:0}
+  .upload-box.tall{min-height:150px;justify-content:flex-start;padding:11px 12px 12px;gap:0;position:relative}
+  .upload-box.tall .u-art{position:absolute;right:10px;bottom:8px;width:124px;height:88px;pointer-events:none}
+  .upload-box.tall .u-art svg{width:100%;height:100%;display:block}
   .upload-box .u-tip{font-size:11px;color:var(--text-3);line-height:1.55;text-align:left;align-self:stretch}
   .upload-box .u-mid{
     flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
@@ -2059,47 +2068,47 @@
   .tpl-card .tpl-art svg{display:block;width:100%;height:100%}
   .tpl-name{display:block;padding:6px 4px;font-size:11px;color:var(--text-2);text-align:center}
   .tpl-tag{position:absolute;top:6px;left:6px;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.9);color:var(--accent);font-size:10px}
-  /* AI标尺图 · 三 tab + 内嵌画布 */
-  .rc-modes .chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
-  .rc-hint{margin-top:9px;font-size:11.5px;color:var(--text-2);line-height:1.5}
-  .rc-pane{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-  .rc-sub-t{font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:7px}
-  .rc-sub-t .req{color:#e05b5b;margin-left:2px}
-  .rc-pane .f-note{margin:0 0 9px}
-  .rc-desc{width:100%;box-sizing:border-box}
-  .rc-chips{display:flex;flex-wrap:wrap;gap:7px}
-  .rc-chip{height:29px;padding:0 11px;border:1px solid var(--line-strong);border-radius:15px;background:#fff;color:var(--text-2);font-size:11.5px;font-family:inherit;cursor:pointer}
-  .rc-chip.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
-  .rc-empty{font-size:11.5px;color:var(--text-3)}
-  .rc-canvas{margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
-  .rc-cv-head{display:flex;align-items:center;gap:8px;margin-bottom:9px}
-  .rc-cv-title{font-size:12.5px;font-weight:600;color:var(--text)}
-  .rc-cv-file{flex:1;min-width:0;font-size:10.5px;color:var(--text-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
-  .rc-mini{flex:none;height:26px;padding:0 9px;border:1px solid var(--line-strong);border-radius:13px;background:#fff;color:var(--text-2);font-size:10.5px;font-family:inherit;cursor:pointer}
-  .rc-stage{position:relative;width:100%;aspect-ratio:440/330;background:#eceef3;border-radius:11px;overflow:hidden;touch-action:none}
-  .rc-stage svg{display:block;width:100%;height:100%}
-  .rc-end{cursor:pointer}
+  /* AI标尺图 · 三选一卡片 + 图上标注结果 */
+  .rc-modes.cards{grid-template-columns:1fr;gap:9px}
+  .rc-modes .chip{
+    flex-direction:row;align-items:center;gap:11px;min-height:68px;padding:10px 12px;border-radius:12px;
+    background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,24,40,.03);
+  }
+  .rc-modes .chip.on{background:#faf8ff;border-color:#8b7bf5;box-shadow:0 0 0 1px rgba(139,123,245,.22)}
+  .rc-opt-ico{width:36px;height:36px;flex:none;border-radius:10px;background:#f4f5fa;color:#8a90a2;
+    display:flex;align-items:center;justify-content:center}
+  .rc-modes .chip.on .rc-opt-ico{background:#efeaff;color:#7c6bf0}
+  .rc-opt-txt{flex:1;min-width:0;display:block}
+  .rc-opt-txt b{display:block;font-size:14px;font-weight:600;color:var(--text);line-height:1.3}
+  .rc-modes .chip.on .rc-opt-txt b{color:#6c4ee6}
+  .rc-opt-txt small{display:block;font-size:11px;color:var(--text-3);line-height:1.45;margin-top:3px}
+  .rc-radio{width:20px;height:20px;flex:none;border-radius:50%;border:1.6px solid #cbd0dd;background:#fff;
+    display:flex;align-items:center;justify-content:center;color:#fff}
+  .rc-modes .chip.on .rc-radio{border-color:#7c6bf0;background:#7c6bf0}
+  .rc-result{margin-top:2px}
+  .rc-preview{position:relative;width:100%;aspect-ratio:440/330;background:#f6f4ef;border-radius:12px;
+    overflow:hidden;cursor:pointer}
+  .rc-preview svg{display:block;width:100%;height:100%}
   .rc-tag{cursor:pointer}
-  .rc-pick{position:absolute;left:8px;top:8px;right:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:9px;background:rgba(30,34,48,.86);color:#fff;font-size:11px}
-  .rc-pick b{font-size:11.5px}
-  .rc-pick span{flex:1;min-width:80px;color:#d7dbe8}
-  .rc-pick button{flex:none;height:22px;padding:0 8px;border:1px solid rgba(255,255,255,.4);border-radius:11px;background:none;color:#fff;font-size:10.5px;font-family:inherit;cursor:pointer}
-  .rc-edit{margin-top:10px;padding:10px;border:1px solid var(--line-strong);border-radius:10px;background:#fff}
-  .rc-edit-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-  .rc-edit-h b{font-size:12px;color:var(--text)}
-  .rc-edit-h span{font-size:10.5px;color:var(--text-3)}
-  .rc-edit-row{display:flex;gap:6px;align-items:center}
-  .rc-inp{flex:1;min-width:0;height:34px;padding:0 10px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;color:var(--text);font-size:12px;font-family:inherit;box-sizing:border-box}
-  .rc-btn{height:34px;padding:0 11px;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:#fff;font-size:11.5px;font-family:inherit;white-space:nowrap;cursor:pointer}
-  .rc-btn.ghost{border-color:var(--line-strong);background:#fff;color:var(--text-2)}
-  .rc-ico{width:32px;height:34px;flex:none;border:1px solid var(--line-strong);border-radius:8px;background:#fff;color:var(--text-3);font-size:17px;line-height:1;cursor:pointer}
-  .rc-edit-s{font-size:10.5px;color:var(--text-3);margin-top:7px;line-height:1.5}
-  .rc-list{margin-top:11px}
-  .rc-list-h{font-size:11.5px;color:var(--text-2);cursor:pointer;padding:3px 0}
-  .rc-list-h.open{color:var(--accent)}
-  .rc-list .rc-chips{margin-top:6px}
-  .rc-cv-foot{display:flex;gap:8px;margin-top:11px}
-  .rc-cv-foot .rc-btn{flex:1}
+  .rc-mini{position:absolute;right:8px;top:8px;height:24px;padding:0 8px;border:1px solid var(--line);
+    border-radius:12px;background:rgba(255,255,255,.92);color:var(--text-2);font-size:10px;font-family:inherit;cursor:pointer}
+  .rc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+  .rc-chip{height:32px;padding:0 13px;border:1px solid var(--line-strong);border-radius:9px;background:#fff;
+    color:var(--text-2);font-size:12px;font-family:inherit;cursor:pointer}
+  .rc-chip.on{border-color:#8b7bf5;color:#6c4ee6;background:#faf8ff;font-weight:600}
+  .rc-empty{font-size:11.5px;color:var(--text-3)}
+  .rc-desc-box{margin-top:10px}
+  .rc-desc{width:100%;box-sizing:border-box}
+  .rc-desc-box .f-note{margin-top:6px}
+  .rc-edit{margin-top:10px;padding:11px 12px;border-radius:11px;background:#f7f5ff;border:1px solid #ece7ff}
+  .rc-edit-h{font-size:12px;font-weight:600;color:var(--text);margin-bottom:8px}
+  .rc-edit-row{display:flex;gap:8px;align-items:center}
+  .rc-inp{width:150px;max-width:56%;height:38px;padding:0 11px;border:1.5px solid #8b7bf5;border-radius:9px;
+    background:#fff;color:var(--text);font-size:13px;font-family:inherit;box-sizing:border-box;outline:none}
+  .rc-inp:focus{box-shadow:0 0 0 2px rgba(139,123,245,.18)}
+  .rc-ico{width:34px;height:38px;flex:none;border:0;background:none;color:#9aa0b0;cursor:pointer;
+    display:flex;align-items:center;justify-content:center}
+  .rc-ico:last-child{margin-left:auto}
   @media (max-width:360px){
     .lv-who{font-size:11px;padding:0 8px}
     .lv-text{font-size:12px;padding:0 9px}
@@ -3188,12 +3197,12 @@ const FLOWS = {
     { type:'swatches', label:'预设色卡', sub:true, cond:{ id:'colorMode', is:'选择色卡' } },
     { type:'descswatch', label:'描述生成', sub:true, cond:{ id:'colorMode', is:'描述生成' } },
   ]},
-  'AI标尺图': { title:'AI 商品标尺图', intro:'尺寸自动标注，直观展示商品真实大小', cta:'开始标注',
-    pricing:{ price:8, unit:'张', count:()=>1 },
+  'AI标尺图': { title:'AI标尺图', intro:'为商品图片补充尺寸、重量、体积等标尺信息', cta:'开始生成', consent:false,
+    pricing:{ price:5, unit:'张', count:()=>1, info:'生成标尺', pill:true },
     fields:[
-    { type:'upload', label:'商品图片', required:true, count:'（0/1张）', tall:true,
-      hint:'支持上传 JPG/JPEG/PNG 格式图片，单张大小 25MB 以内，尺寸不小于 300px' },
-    { type:'rulercanvas', label:'标注方式', required:true },
+    { type:'upload', label:'商品图片', required:true, count:'（1张）', tall:true, rcResult:true, notePlain:true,
+      note:'支持最大20MB的 JPG/JPEG/PNG，尺寸不小于300px', uploadText:'上传图片', art:'ruler' },
+    { type:'rulercanvas', label:'标注方式', required:true, note:'请选择一种标注方式' },
   ]},
   /* ---- 多语言翻译 ---- */
   '多语言翻译': { intro:'将一份商品内容同时转换为多个目标语言版本，一键生成多语种商品文案', cta:'开始翻译', fields:[
@@ -3500,13 +3509,49 @@ function stepHead(f, i, extra){
   </div>`;
 }
 /* 说明置顶 + 加高的上传框（主素材只传 1 张时用） */
-function uploadBoxTall(key, text, tip){
+function uploadBoxTall(key, text, tip, art){
   return `<div class="upload-box tall" data-u="${key}" onclick="openUpload('${key}')">
     <span class="u-tip">${tip || ''}</span>
     <span class="u-mid">
       <span class="u-plus">+</span>
       <span>${text || '上传图片'}</span>
     </span>
+    ${art === 'ruler' ? `<span class="u-art">
+      <svg viewBox="0 0 128 92" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g transform="rotate(-14 44 48)"><rect x="14" y="22" width="52" height="58" rx="6" fill="#fff" stroke="#d8dbe8"/><rect x="19" y="27" width="42" height="38" rx="4" fill="#f0f2fa"/><circle cx="40" cy="46" r="10" fill="#cfd5e8"/><rect x="24" y="70" width="28" height="4" rx="2" fill="#e3e6f0"/></g>
+        <g transform="rotate(10 86 46)"><rect x="62" y="16" width="52" height="62" rx="6" fill="#fff" stroke="#d8dbe8"/><rect x="67" y="21" width="42" height="40" rx="4" fill="#edf2ff"/><path d="M79 41l8-10 7 8 6-7 5 9z" fill="#c4cde8"/><circle cx="96" cy="31" r="4" fill="#dce3f6"/><rect x="72" y="67" width="28" height="4" rx="2" fill="#e3e6f0"/></g>
+      </svg>
+    </span>` : ''}
+  </div>`;
+}
+/* AI标尺图：上传后直接在商品图上展示标尺与可编辑数值 */
+function rcResultHTML(key){
+  return `<div class="rc-result" id="rcResult" style="display:none">
+    <div class="rc-preview" onclick="openUpload('${key}')">
+      <svg id="rcSvg" viewBox="0 0 440 330" xmlns="http://www.w3.org/2000/svg">
+        <image id="rcSvgImg" href="" x="0" y="0" width="440" height="330" preserveAspectRatio="xMidYMid slice"></image>
+        <g id="rcLayer"></g>
+      </svg>
+      <button class="rc-mini" type="button" onclick="event.stopPropagation();rcOrigToggle()">原图预览</button>
+    </div>
+    <div class="rc-chips" id="rcAutoChips"></div>
+    <div class="rc-desc-box" id="rcDescBox" style="display:none">
+      <textarea class="textarea rc-desc" id="rcDesc" rows="2" maxlength="120" placeholder="长宽高 30 × 20 × 10 cm" oninput="rcDescIn()">长宽高 30 × 20 × 10 cm</textarea>
+      <div class="f-note">按带单位的尺寸描述生成标注，如「长宽高 30 × 20 × 10 cm」</div>
+      <div class="rc-chips" id="rcDescChips"></div>
+    </div>
+    <div class="rc-edit" id="rcEdit" style="display:none">
+      <div class="rc-edit-h" id="rcEditName">宽度</div>
+      <div class="rc-edit-row">
+        <input class="rc-inp" id="rcEditVal" placeholder="324cm" oninput="rcEditIn(this)" aria-label="标注数值">
+        <button class="rc-ico" type="button" onclick="rcDel()" aria-label="删除标注">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+        </button>
+        <button class="rc-ico" type="button" onclick="rcCloseEdit()" aria-label="关闭">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
   </div>`;
 }
 function uploadBox(key, text, hint, sm){
@@ -3595,12 +3640,13 @@ function groupOpen(f, i){
 }
 function fieldHTML(f, i){
   if (f.type === 'upload'){
-    const note = f.note ? `<div class="f-note warn">${f.note}</div>` : '';
+    const note = f.note ? `<div class="f-note${f.notePlain ? '' : ' warn'}">${f.note}</div>` : '';
     return `${groupOpen(f, i)}
       ${stepHead(f, i)}
       ${note}
-      ${f.tall ? uploadBoxTall(String(i), f.uploadText || '上传图片', f.hint)
+      ${f.tall ? uploadBoxTall(String(i), f.uploadText || '上传图片', f.hint, f.art)
                : uploadBox(String(i), f.uploadText || '上传图片', f.hint)}
+      ${f.rcResult ? rcResultHTML(String(i)) : ''}
     </div>`;
   }
   /* 选项卡：标题 + 说明的 2 选 1 */
@@ -3762,64 +3808,20 @@ function fieldHTML(f, i){
   }
   /* AI标尺图 · 标注方式三 tab；手动标记进入独立手绘子页面 */
   if (f.type === 'rulercanvas'){
-    const MODES = ['自动识别','按描述','手动标记'];
+    const OPTS = [
+      { m:'自动识别', d:'识别主体宽高，单位为像素', ico:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l1.7 4.7 4.7 1.7-4.7 1.7L12 15.4l-1.7-4.7L5.6 9l4.7-1.7z"/><path d="M18.6 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>' },
+      { m:'按描述',   d:'从文字提取尺寸并标到图上', ico:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h12M4 18h14"/></svg>' },
+      { m:'手动标记', d:'在画布上选两点添加标尺',   ico:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l3.8-.9L19 7.9a2.1 2.1 0 0 0-3-3L4.9 16.1z"/><path d="M14.5 6.5l3 3"/></svg>' },
+    ];
     return `${groupOpen(f, i)}
       ${stepHead(f, i)}
-      <div class="chips rc-modes" data-multi="0" data-label="标注方式">
-        ${MODES.map((m, j) => `<span class="chip ${j === 0 ? 'on' : ''}">${m}</span>`).join('')}
-      </div>
-      <div class="rc-hint" id="rcHint">识别主体可见宽高，单位为像素。</div>
-      <div class="rc-pane" id="rcPaneAuto">
-        <div class="rc-sub-t">识别结果</div>
-        <div class="f-note">标注已生成，点击画布上的尺寸标签即可编辑。</div>
-        <div class="rc-chips" id="rcAutoChips"></div>
-      </div>
-      <div class="rc-pane" id="rcPaneDesc" style="display:none">
-        <div class="rc-sub-t">尺寸描述<span class="req">*</span></div>
-        <textarea class="textarea rc-desc" id="rcDesc" rows="2" maxlength="120" placeholder="长宽高 30 × 20 × 10 cm" oninput="rcDescIn()">长宽高 30 × 20 × 10 cm</textarea>
-        <div class="f-note">请带上单位，如「长宽高 30 × 20 × 10 cm」。</div>
-        <div class="rc-chips" id="rcDescChips"></div>
-      </div>
-      <div class="rc-pane" id="rcPaneManual" style="display:none">
-        <div class="rc-sub-t">手动标尺</div>
-        <div class="f-note">在独立页面添加标尺线、拖动首尾端点并填写数值，完成后返回。</div>
-        <button class="rc-btn" type="button" style="margin-top:10px" onclick="rcOpenDraw()">进入手绘标尺</button>
-      </div>
-      <div class="rc-canvas" id="rcCanvas">
-        <div class="rc-cv-head">
-          <span class="rc-cv-title">标尺画布</span>
-          <span class="rc-cv-file" id="rcCvFile">示例 · 电热水壶　1200 × 750 px</span>
-          <button class="rc-mini" type="button" onclick="rcOrigToggle()">原图预览</button>
-        </div>
-        <div class="rc-stage" id="rcStage">
-          <svg id="rcSvg" viewBox="0 0 440 330" xmlns="http://www.w3.org/2000/svg">
-            <image id="rcSvgImg" href="" x="0" y="0" width="440" height="330" preserveAspectRatio="xMidYMid slice"></image>
-            <g id="rcLayer"></g>
-          </svg>
-          <div class="rc-pick" id="rcPickTip" style="display:none">
-            <b id="rcPickTitle">手动标记 · 选择起点</b>
-            <span>点击图片选点</span>
-            <button type="button" onclick="rcCancelPick()">取消选点</button>
-          </div>
-        </div>
-        <div class="rc-edit" id="rcEdit" style="display:none">
-          <div class="rc-edit-h"><b id="rcEditName">宽度</b><span id="rcEditMeta">像素</span></div>
-          <div class="rc-edit-row">
-            <input class="rc-inp" id="rcEditVal" placeholder="656 px" oninput="rcEditIn(this)" aria-label="标注数值">
-            <button class="rc-btn ghost" type="button" onclick="rcRepick()">重新选两点</button>
-            <button class="rc-ico" type="button" onclick="rcDel()" aria-label="删除标注">×</button>
-            <button class="rc-ico" type="button" onclick="rcCloseEdit()" aria-label="关闭">×</button>
-          </div>
-          <div class="rc-edit-s">可填写「24 cm」等尺寸，清空显示像素。点击端点可单独调整。</div>
-        </div>
-        <div class="rc-list">
-          <div class="rc-list-h" id="rcListHead" onclick="rcToggleList()">标注列表 (0)</div>
-          <div class="rc-chips" id="rcList"></div>
-        </div>
-        <div class="rc-cv-foot">
-          <button class="rc-btn" type="button" onclick="rcDownload()">下载 PNG</button>
-          <button class="rc-btn ghost" type="button" onclick="rcRecog()" id="rcRecogBtn">重新识别</button>
-        </div>
+      ${f.note ? `<div class="f-note">${f.note}</div>` : ''}
+      <div class="chips cards rc-modes cols1" data-multi="0" data-label="标注方式" data-fid="rulerMode">
+        ${OPTS.map((o, j) => `<span class="chip ${j === 0 ? 'on' : ''}" data-mode="${o.m}">
+          <span class="rc-opt-ico">${o.ico}</span>
+          <span class="rc-opt-txt"><b>${o.m}</b><small>${o.d}</small></span>
+          <span class="rc-radio"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+        </span>`).join('')}
       </div>
     </div>`;
   }
@@ -4079,13 +4081,14 @@ function consentHTML(){
 /* ---- 计费底栏：普通表单与带子功能的表单共用 ---- */
 function setupPricing(p, cta){
   const bar = document.getElementById('flowBar');
-  bar.classList.remove('has-info');
+  bar.classList.remove('has-info', 'info-pill');
   updateFooter = null;
   if (!p){
     flowCta.innerHTML = `${cta}<span class="cta-cost">✦${flowCost}</span>`;
     return;
   }
   bar.classList.add('has-info');
+  if (p.pill) bar.classList.add('info-pill');
   updateFooter = () => {
     const group = flowBody.querySelector(`.chips[data-label="${p.source}"]`);
     let count = 1;
@@ -4101,7 +4104,9 @@ function setupPricing(p, cta){
     }
     const total = count * p.price;
     flowCost = total;
-    document.getElementById('ffInfo').innerHTML = `处理内容 <b>${count} ${p.unit} · 共 ${total} 积分</b>`;
+    document.getElementById('ffInfo').innerHTML = p.info
+      ? `处理内容：<b>${p.info}</b>`
+      : `处理内容 <b>${count} ${p.unit} · 共 ${total} 积分</b>`;
     flowCta.innerHTML = `${cta}<span class="cta-cost">✦${total}</span>`;
   };
   updateFooter();
@@ -4272,30 +4277,29 @@ function renderTplLib(){
 function tplSwitch(c){ tplCat = c; tplSel = ''; renderTplLib(); if (updateFooter) updateFooter(); }
 function tplPick(key){ tplSel = (tplSel === key ? '' : key); renderTplLib(); if (updateFooter) updateFooter(); }
 
-/* ============ AI标尺图 · 三 tab；手动标记走独立手绘子页面 ============
-   自动识别：出像素尺寸标签；按描述：解析带单位尺寸；手动标记：进入子页面画标尺线。 */
-const RC_MODE_TIPS = {
-  '自动识别':'识别主体可见宽高，单位为像素。',
-  '按描述':'按带单位的尺寸描述生成标注，标签可编辑。',
-  '手动标记':'进入独立页面手动添加标尺线与数值，完成后返回。',
-};
+/* ============ AI标尺图 · 图上标注 + 三选一卡片；手动标记走独立子页面 ============
+   自动识别：图上直接出标尺线与可编辑数值；按描述：解析带单位尺寸；手动标记：进入子页面画标尺线。 */
 const RC_POS = [
-  { x1:115, y1:250, x2:325, y2:250 },
-  { x1:340, y1:55,  x2:340, y2:250 },
+  { x1:100, y1:260, x2:340, y2:260 },
+  { x1:362, y1:92,  x2:362, y2:234 },
   { x1:145, y1:66,  x2:295, y2:66  },
   { x1:96,  y1:92,  x2:96,  y2:232 },
 ];
-let rcMode = '自动识别', rcAnno = { '自动识别':[], '按描述':[], '手动标记':[] };
-let rcSel = -1, rcPick = null, rcSeq = 1, rcListOpen = true, rcOrigOnly = false;
+let rcMode = '自动识别', rcAnno = { '自动识别':[], '按描述':[] };
+let rcSel = 0, rcOrigOnly = false;
+function rcAutoDefaults(){
+  return [
+    { name:'宽度', val:'324cm', x1:RC_POS[0].x1, y1:RC_POS[0].y1, x2:RC_POS[0].x2, y2:RC_POS[0].y2 },
+    { name:'高度', val:'63cm',  x1:RC_POS[1].x1, y1:RC_POS[1].y1, x2:RC_POS[1].x2, y2:RC_POS[1].y2 },
+  ];
+}
 function rcReset(){
   rcMode = '自动识别';
-  rcAnno = { '自动识别':[
-    { name:'宽度', px:'656 px', custom:false, val:'', x1:RC_POS[0].x1, y1:RC_POS[0].y1, x2:RC_POS[0].x2, y2:RC_POS[0].y2 },
-    { name:'高度', px:'419 px', custom:false, val:'', x1:RC_POS[1].x1, y1:RC_POS[1].y1, x2:RC_POS[1].x2, y2:RC_POS[1].y2 },
-  ], '按描述':[], '手动标记':[] };
-  rcSel = -1; rcPick = null; rcSeq = 1; rcListOpen = true; rcOrigOnly = false;
+  rcAnno = { '自动识别':rcAutoDefaults(), '按描述':[] };
+  rcSel = 0; rcOrigOnly = false;
 }
 function rcCur(){ return rcAnno[rcMode] || []; }
+function rcVal(a){ return a.val || ''; }
 function rcParseDesc(t){
   const unit = /mm|毫米/i.test(t) ? 'mm' : (/inch|英寸/i.test(t) ? 'inch' : 'cm');
   const names = { '长':'长度', '宽':'宽度', '高':'高度', '厚':'厚度' };
@@ -4303,84 +4307,74 @@ function rcParseDesc(t){
   let m;
   while ((m = re.exec(t))){ const k = names[m[1]] || m[1]; if (keys.indexOf(k) < 0) keys.push(k); }
   const nums = t.match(/\d+(?:\.\d+)?/g) || [], out = [];
-  for (let i = 0; i < Math.min(keys.length, nums.length, 4); i++) out.push({ name:keys[i], val:nums[i] + ' ' + unit });
+  for (let i = 0; i < Math.min(keys.length, nums.length, 4); i++) out.push({ name:keys[i], val:nums[i] + unit });
   return out;
 }
 function rcDescAnnos(t){
   return rcParseDesc(t).map((d, i) => {
     const p = RC_POS[i];
-    return { name:d.name, px:'', custom:true, val:d.val, x1:p.x1, y1:p.y1, x2:p.x2, y2:p.y2 };
+    return { name:d.name, val:d.val, x1:p.x1, y1:p.y1, x2:p.x2, y2:p.y2 };
   });
 }
-function rcVal(a){ return a.custom ? (a.val || a.px) : (a.px || ''); }
 function rcSvgEl(tag, attrs){
   const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
   for (const k in attrs) e.setAttribute(k, attrs[k]);
   return e;
 }
 const RC_SAMPLE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330">
-  <rect width="440" height="330" fill="#f4f5f9"/>
-  <ellipse cx="220" cy="285" rx="105" ry="12" fill="#e2e5ee"/>
-  <rect x="135" y="255" width="170" height="22" rx="8" fill="#b9c0d0"/>
-  <path d="M150 100 Q150 88 162 88 H278 Q290 88 290 100 V250 Q290 258 282 258 H158 Q150 258 150 250 Z" fill="#fff" stroke="#c8cedd" stroke-width="2"/>
-  <ellipse cx="220" cy="88" rx="70" ry="12" fill="#e8ebf3" stroke="#c8cedd" stroke-width="2"/>
-  <rect x="210" y="68" width="20" height="16" rx="6" fill="#8891a8"/>
-  <path d="M290 130 Q330 125 335 155 Q338 175 315 180 L290 178 Z" fill="#fff" stroke="#c8cedd" stroke-width="2"/>
-  <path d="M150 120 Q105 120 105 165 Q105 210 150 210" fill="none" stroke="#c8cedd" stroke-width="9"/>
-  <rect x="175" y="160" width="90" height="7" rx="3.5" fill="#d6dbe8"/>
+  <rect width="440" height="330" fill="#f6f3ee"/>
+  <ellipse cx="220" cy="252" rx="132" ry="9" fill="#e7e0d5"/>
+  <rect x="110" y="240" width="22" height="10" rx="3" fill="#6b4426"/>
+  <rect x="308" y="240" width="22" height="10" rx="3" fill="#6b4426"/>
+  <rect x="90" y="92" width="260" height="146" rx="18" fill="#c68d4c" stroke="#7c4c26" stroke-width="3"/>
+  <rect x="103" y="105" width="150" height="118" rx="10" fill="#26211f"/>
+  <path d="M118 105v118M136 105v118M154 105v118M172 105v118M190 105v118M208 105v118M226 105v118M244 105v118" stroke="#39312d" stroke-width="1.4"/>
+  <path d="M103 124h150M103 143h150M103 162h150M103 181h150M103 200h150" stroke="#39312d" stroke-width="1.4"/>
+  <rect x="263" y="105" width="74" height="118" rx="9" fill="#1f1b1a"/>
+  <circle cx="300" cy="160" r="23" fill="#e4b86d" stroke="#8a5b2d" stroke-width="2"/>
+  <circle cx="300" cy="160" r="6" fill="#a16e34"/>
+  <circle cx="280" cy="122" r="3" fill="#e4b86d"/><circle cx="320" cy="122" r="3" fill="#e4b86d"/>
+  <circle cx="280" cy="205" r="3" fill="#e4b86d"/><circle cx="320" cy="205" r="3" fill="#e4b86d"/>
 </svg>`;
 function rcSyncImg(){
   const img = document.getElementById('rcSvgImg');
-  const file = document.getElementById('rcCvFile');
   const thumbs = rulerUploadedThumb();
   let href = 'data:image/svg+xml,' + encodeURIComponent(RC_SAMPLE_SVG);
-  let label = '示例 · 电热水壶　1200 × 750 px';
   const upSvg = thumbs && thumbs.querySelector('.u-thumb svg');
-  if (upSvg){ href = 'data:image/svg+xml,' + encodeURIComponent(upSvg.outerHTML); label = '已上传的商品图'; }
+  if (upSvg) href = 'data:image/svg+xml,' + encodeURIComponent(upSvg.outerHTML);
   if (img) img.setAttribute('href', href);
-  if (file) file.textContent = label;
 }
 function rcRenderCanvas(){
   const layer = document.getElementById('rcLayer');
-  const stage = document.getElementById('rcStage');
   if (!layer) return;
   while (layer.firstChild) layer.removeChild(layer.firstChild);
-  if (stage) stage.classList.toggle('plain', rcOrigOnly);
   if (rcOrigOnly) return;
   rcCur().forEach((a, i) => {
-    const col = (i === rcSel) ? '#5b21b6' : '#7c3aed';
+    const col = (i === rcSel) ? '#6d28d9' : '#7c3aed';
     const g = rcSvgEl('g', {});
-    g.appendChild(rcSvgEl('line', { x1:a.x1, y1:a.y1, x2:a.x2, y2:a.y2, stroke:col, 'stroke-width':2, 'stroke-linecap':'round' }));
+    g.appendChild(rcSvgEl('line', { x1:a.x1, y1:a.y1, x2:a.x2, y2:a.y2, stroke:col, 'stroke-width':2.4, 'stroke-linecap':'round' }));
     const dx = a.x2 - a.x1, dy = a.y2 - a.y1, len = Math.sqrt(dx*dx + dy*dy) || 1;
     const px = -dy/len*6, py = dx/len*6;
-    [[a.x1,a.y1],[a.x2,a.y2]].forEach((p, j) => {
+    [[a.x1,a.y1],[a.x2,a.y2]].forEach(p => {
       g.appendChild(rcSvgEl('line', { x1:p[0]-px, y1:p[1]-py, x2:p[0]+px, y2:p[1]+py, stroke:col, 'stroke-width':2, 'stroke-linecap':'round' }));
-      const c = rcSvgEl('circle', { cx:p[0], cy:p[1], r:4.5, fill:'#fff', stroke:col, 'stroke-width':2, class:'rc-end' });
-      c.setAttribute('data-i', i); c.setAttribute('data-j', j); g.appendChild(c);
+      g.appendChild(rcSvgEl('circle', { cx:p[0], cy:p[1], r:5, fill:'#fff', stroke:col, 'stroke-width':2 }));
     });
-    const txt = rcVal(a) || '—';
-    const w = Math.max(38, txt.length*7.2 + 14), h = 19, mx = (a.x1+a.x2)/2, my = (a.y1+a.y2)/2;
+    const txt = rcVal(a) || '待标注';
+    const w = Math.max(44, txt.length*7.4 + 14), h = 21, mx = (a.x1+a.x2)/2, my = (a.y1+a.y2)/2;
     const tg = rcSvgEl('g', { class:'rc-tag' }); tg.setAttribute('data-i', i);
     tg.appendChild(rcSvgEl('rect', { x:mx-w/2, y:my-h/2, width:w, height:h, rx:5, fill:col }));
-    const t = rcSvgEl('text', { x:mx, y:my+4, 'text-anchor':'middle', fill:'#fff', 'font-size':11, 'font-weight':700 });
+    const t = rcSvgEl('text', { x:mx, y:my+4, 'text-anchor':'middle', fill:'#fff', 'font-size':11.5, 'font-weight':700 });
     t.textContent = txt; tg.appendChild(t); g.appendChild(tg); layer.appendChild(g);
   });
-  if (rcPick && rcPick.start){
-    layer.appendChild(rcSvgEl('circle', { cx:rcPick.start.x, cy:rcPick.start.y, r:5, fill:'#fff', stroke:'#7c3aed', 'stroke-width':2 }));
-  }
 }
-function rcChipHTML(a, i){ return `<button type="button" class="rc-chip ${i === rcSel ? 'on' : ''}" onclick="rcSelect(${i})">${a.name} · ${rcVal(a) || '未标注'}</button>`; }
+function rcChipHTML(a, i){
+  return `<button type="button" class="rc-chip ${i === rcSel ? 'on' : ''}" onclick="rcSelect(${i})">${a.name} · ${rcVal(a) || '未标注'}</button>`;
+}
 function rcRenderChips(){
   const A = rcCur();
-  const html = A.length ? A.map(rcChipHTML).join('') : `<span class="rc-empty">${rcMode === '手动标记' ? '尚未添加标尺' : '暂无标注'}</span>`;
-  const box = rcMode === '自动识别' ? document.getElementById('rcAutoChips')
-            : rcMode === '按描述' ? document.getElementById('rcDescChips')
-            : document.getElementById('rcManualChips');
+  const html = A.length ? A.map(rcChipHTML).join('') : '<span class="rc-empty">暂无标注</span>';
+  const box = rcMode === '按描述' ? document.getElementById('rcDescChips') : document.getElementById('rcAutoChips');
   if (box) box.innerHTML = html;
-  const list = document.getElementById('rcList');
-  if (list) list.innerHTML = html;
-  const head = document.getElementById('rcListHead');
-  if (head){ head.textContent = '标注列表 (' + A.length + ')'; head.classList.toggle('open', rcListOpen); if (list) list.style.display = rcListOpen ? '' : 'none'; }
 }
 function rcRenderEdit(){
   const a = rcCur()[rcSel];
@@ -4388,26 +4382,33 @@ function rcRenderEdit(){
   if (!box) return;
   if (!a){ box.style.display = 'none'; return; }
   box.style.display = '';
-  const name = document.getElementById('rcEditName'), meta = document.getElementById('rcEditMeta'), val = document.getElementById('rcEditVal');
+  const name = document.getElementById('rcEditName'), val = document.getElementById('rcEditVal');
   if (name) name.textContent = a.name;
-  if (meta) meta.textContent = a.custom ? '自定义尺寸' : '像素';
-  if (val){ val.value = a.custom ? (a.val || '') : ''; val.placeholder = a.px || (rcMode === '手动标记' ? '如 24 cm' : '—'); }
+  if (val) val.value = rcVal(a);
 }
-function rcRenderFoot(){
-  const btn = document.getElementById('rcRecogBtn');
-  if (btn) btn.textContent = rcMode === '手动标记' ? '清除全部' : '重新识别';
-  const pick = document.getElementById('rcPickTip'), title = document.getElementById('rcPickTitle');
-  if (pick){ pick.style.display = rcPick ? '' : 'none'; if (title) title.textContent = rcPick && rcPick.start ? '手动标记 · 选择终点' : '手动标记 · 选择起点'; }
+function rcRenderAll(){
+  const hasImg = !!rulerUploadedThumb();
+  const upBox = flowBody.querySelector('.upload-box.tall');
+  if (upBox) upBox.style.display = hasImg ? 'none' : '';
+  const res = document.getElementById('rcResult');
+  if (res) res.style.display = (hasImg && rcMode !== '手动标记') ? '' : 'none';
+  const autoChips = document.getElementById('rcAutoChips');
+  if (autoChips) autoChips.style.display = rcMode === '按描述' ? 'none' : '';
+  const descBox = document.getElementById('rcDescBox');
+  if (descBox) descBox.style.display = rcMode === '按描述' ? '' : 'none';
+  rcSyncImg(); rcRenderCanvas(); rcRenderChips(); rcRenderEdit();
 }
-function rcRenderAll(){ rcSyncImg(); rcRenderCanvas(); rcRenderChips(); rcRenderEdit(); rcRenderFoot(); }
+function rcSyncCards(m){
+  document.querySelectorAll('.rc-modes .chip').forEach(c => c.classList.toggle('on', c.dataset.mode === m));
+}
 function rcInit(){
   if (!document.getElementById('rcSvg')) return;
   rcReset();
-  const modes = document.querySelectorAll('.rc-modes .chip');
-  modes.forEach((c, j) => { c.classList.toggle('on', j === 0); c.onclick = () => rcSetMode(c.textContent.trim()); });
+  document.querySelectorAll('.rc-modes .chip').forEach(c => { c.onclick = () => rcSetMode(c.dataset.mode); });
   const desc = document.getElementById('rcDesc');
   if (desc) desc.value = '长宽高 30 × 20 × 10 cm';
   rcAnno['按描述'] = rcDescAnnos(desc ? desc.value : '');
+  rcSyncCards(rcMode);
   rcRenderAll();
 }
 /* 手绘子页面依赖已上传的商品图：未上传则提示并定位上传框 */
@@ -4425,91 +4426,43 @@ function rcOpenDraw(){
   return true;
 }
 function rcSetMode(m){
-  if (rcMode === m && m !== '手动标记') return;
-  if (m === '手动标记' && rcNeedUpload()) return;
-  rcMode = m; rcSel = -1; rcPick = null;
-  const modes = document.querySelectorAll('.rc-modes .chip');
-  modes.forEach(c => c.classList.toggle('on', c.textContent.trim() === m));
-  const hint = document.getElementById('rcHint');
-  if (hint) hint.textContent = RC_MODE_TIPS[m] || '';
-  ['自动识别','按描述','手动标记'].forEach((k, j) => {
-    const p = document.getElementById(['rcPaneAuto','rcPaneDesc','rcPaneManual'][j]);
-    if (p) p.style.display = k === m ? '' : 'none';
-  });
-  /* 手动标记不在主表单画布内操作，画布仅服务自动识别与按描述 */
-  const cv = document.getElementById('rcCanvas');
-  if (cv) cv.style.display = m === '手动标记' ? 'none' : '';
-  if (m === '手动标记'){ rcOpenDraw(); return; }
-  rcRenderAll();
+  if (m === '手动标记'){
+    if (rcNeedUpload()) return;
+    rcMode = m; rcSel = -1;
+    rcSyncCards(m); rcRenderAll(); rcOpenDraw(); return;
+  }
+  rcMode = m; rcSel = m === '自动识别' ? 0 : -1;
+  rcOrigOnly = false;
+  rcSyncCards(m); rcRenderAll();
 }
 function rcDescIn(){
   const desc = document.getElementById('rcDesc');
   rcAnno['按描述'] = rcDescAnnos(desc ? desc.value : '');
   rcSel = -1; rcRenderAll();
 }
-function rcSelect(i){ rcSel = (i === rcSel ? -1 : i); rcPick = null; rcRenderAll(); }
+function rcSelect(i){ rcSel = (i === rcSel ? -1 : i); rcRenderAll(); }
 function rcCloseEdit(){ rcSel = -1; rcRenderAll(); }
 function rcEditIn(el){
   const a = rcCur()[rcSel];
   if (!a) return;
-  a.val = (el.value || '').trim(); a.custom = !!a.val;
-  const meta = document.getElementById('rcEditMeta');
-  if (meta) meta.textContent = a.custom ? '自定义尺寸' : '像素';
+  a.val = (el.value || '').trim();
   rcRenderCanvas(); rcRenderChips();
 }
-function rcRepick(){ if (rcSel < 0) return; rcPick = { mode:'repick', idx:rcSel, start:null }; rcRenderFoot(); }
 function rcDel(){ if (rcSel < 0) return; rcCur().splice(rcSel, 1); rcSel = -1; rcRenderAll(); }
-function rcCancelPick(){ rcPick = null; rcRenderFoot(); rcRenderCanvas(); }
-function rcToggleList(){ rcListOpen = !rcListOpen; rcRenderChips(); }
 function rcOrigToggle(){
   rcOrigOnly = !rcOrigOnly;
   const btn = document.querySelector('.rc-mini');
   if (btn) btn.textContent = rcOrigOnly ? '返回标注' : '原图预览';
   rcRenderCanvas();
 }
-function rcDownload(){ toast(rcCur().length ? '标注图已下载到本地（PNG，原型演示）' : '请先生成标注'); }
-function rcRecog(){
-  if (rcMode === '手动标记'){ rcAnno['手动标记'] = []; rcSel = -1; rcRenderAll(); toast('已清除全部标尺'); return; }
-  if (rcMode === '按描述'){ const d = document.getElementById('rcDesc'); rcAnno['按描述'] = rcDescAnnos(d ? d.value : ''); }
-  else rcAnno['自动识别'] = [
-    { name:'宽度', px:'656 px', custom:false, val:'', x1:RC_POS[0].x1, y1:RC_POS[0].y1, x2:RC_POS[0].x2, y2:RC_POS[0].y2 },
-    { name:'高度', px:'419 px', custom:false, val:'', x1:RC_POS[1].x1, y1:RC_POS[1].y1, x2:RC_POS[1].x2, y2:RC_POS[1].y2 },
-  ];
-  rcSel = -1; rcPick = null; rcRenderAll(); toast('已重新识别并生成标注');
-}
-function rcPt(ev){
-  const svg = document.getElementById('rcSvg');
-  const r = svg.getBoundingClientRect();
-  return { x:Math.max(0, Math.min(440, (ev.clientX - r.left) / r.width * 440)),
-           y:Math.max(0, Math.min(330, (ev.clientY - r.top) / r.height * 330)) };
-}
-function rcApplyPoint(p){
-  if (!rcPick) return;
-  if (rcPick.mode === 'repick'){
-    const a = rcCur()[rcPick.idx];
-    if (a){ a.x1 = rcPick.start.x; a.y1 = rcPick.start.y; a.x2 = p.x; a.y2 = p.y; a.custom = false; a.val = ''; a.px = ''; }
-    rcSel = rcPick.idx; rcPick = null; rcRenderAll(); return;
-  }
-  if (!rcPick.start){ rcPick.start = p; rcRenderFoot(); rcRenderCanvas(); return; }
-  const s = rcPick.start, dx = p.x - s.x, dy = p.y - s.y;
-  if (dx*dx + dy*dy < 100){ toast('两点距离过短，请重新选点'); return; }
-  rcCur().push({ name:'标尺 ' + (rcSeq++), px:'', custom:false, val:'', x1:s.x, y1:s.y, x2:p.x, y2:p.y });
-  rcSel = rcCur().length - 1; rcPick = { mode:'new', start:null }; rcRenderAll();
-}
 function rcBindStage(){
   const svg = document.getElementById('rcSvg');
   if (!svg || svg.dataset.bound) return;
   svg.dataset.bound = '1';
-  svg.addEventListener('pointerdown', ev => {
+  svg.addEventListener('click', ev => {
     const tag = ev.target.closest ? ev.target.closest('.rc-tag') : null;
     if (tag){ rcSelect(+tag.getAttribute('data-i')); return; }
-    const end = ev.target.closest ? ev.target.closest('.rc-end') : null;
-    if (rcMode === '手动标记') return; /* 手动画线只在独立子页面进行 */
-    if (end){ rcPick = { mode:'repick', idx:+end.getAttribute('data-i'), start:null }; rcSel = rcPick.idx; rcRenderFoot(); rcRenderCanvas(); return; }
-    if (rcOrigOnly) return;
-    if (rcMode !== '手动标记' && !rcPick){ rcSel = -1; rcRenderAll(); return; }
-    if (!rcPick) rcPick = { mode:'new', start:null };
-    rcApplyPoint(rcPt(ev));
+    if (!rcOrigOnly) rcCloseEdit();
   });
 }
 
@@ -4793,7 +4746,7 @@ function rdUnit(){
 }
 /* 手绘输出按张计费，单价跟随「AI 商品标尺图」的定价配置 */
 function rdPrice(){
-  return (currentFlow && currentFlow.pricing && currentFlow.pricing.price) || 8;
+  return (currentFlow && currentFlow.pricing && currentFlow.pricing.price) || 5;
 }
 /* 手绘标尺依赖表单里已上传的商品图：校验与画布取图共用同一判断 */
 function rulerUploadedThumb(){
@@ -4831,18 +4784,9 @@ function bindRulerUnit(){
   });
 }
 function backFromDraw(){
-  /* 手绘流程在子页面独立完成；返回表单时回到「自动识别」，不残留内嵌手动画布 */
-  rcMode = '自动识别'; rcSel = -1; rcPick = null; rcOrigOnly = false;
-  const modes = document.querySelectorAll('.rc-modes .chip');
-  modes.forEach((c, j) => c.classList.toggle('on', j === 0));
-  const hint = document.getElementById('rcHint');
-  if (hint) hint.textContent = RC_MODE_TIPS['自动识别'];
-  ['rcPaneAuto','rcPaneDesc','rcPaneManual'].forEach((id, j) => {
-    const p = document.getElementById(id);
-    if (p) p.style.display = j === 0 ? '' : 'none';
-  });
-  const cv = document.getElementById('rcCanvas');
-  if (cv) cv.style.display = '';
+  /* 手绘流程在子页面独立完成；返回表单时回到「自动识别」 */
+  rcMode = '自动识别'; rcSel = 0; rcOrigOnly = false;
+  rcSyncCards(rcMode);
   const origBtn = document.querySelector('.rc-mini');
   if (origBtn) origBtn.textContent = '原图预览';
   rcRenderAll();
@@ -5019,6 +4963,12 @@ flowCta.addEventListener('click', () => {
   /* 带独立字段的子功能（视频翻译等）：需先上传视频 */
   if (activeTab && activeTab.fields && !flowBody.querySelector('.u-thumbs')){
     toast('请先上传视频');
+    return;
+  }
+  /* 普通表单里的必传图片：未上传统一拦截 */
+  if (currentFlow && !activeTab && (currentFlow.fields || []).some(f => f.type === 'upload' && f.required)
+      && !flowBody.querySelector('.u-thumbs')){
+    toast(flowName === 'AI标尺图' ? '请先上传待标尺的商品图' : '请先上传所需图片');
     return;
   }
   /* 商机探查 / 海外获客 / AI选品：走全屏 loading 步骤条，完成后进入结果页 */
@@ -5893,8 +5843,8 @@ function markUpload(count){
   const g = box.closest('.f-group');
   const cnt = g && g.querySelector('.f-cnt');
   if (cnt) cnt.textContent = cnt.textContent.replace(/\d+(?=\/)/, Math.min(count, 99));
-  /* AI标尺图：上传后同步画布里的商品图 */
-  if (document.getElementById('rcSvg') && rcSyncImg) rcSyncImg();
+  /* AI标尺图：上传后展示商品图与自动识别标尺 */
+  if (document.getElementById('rcSvg') && rcRenderAll) rcRenderAll();
 }
 function goCropIfNeeded(){
   if (currentFlow && currentFlow.tabs && flowTabIdx === 0) openCrop();
