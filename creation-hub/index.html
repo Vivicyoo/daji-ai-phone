@@ -1231,6 +1231,27 @@
   .pack .p-perks svg{color:var(--ok);flex:none}
   .pack.featured .p-perks{color:#5b21b6}
 
+  /* 充值中心 · 常见问题 */
+  .faq-title{font-size:15px;font-weight:600;margin:20px 0 10px}
+  .faq-list{
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow-card);overflow:hidden;
+  }
+  .faq-item+.faq-item{border-top:1px solid var(--line)}
+  .faq-q{
+    width:100%;box-sizing:border-box;display:flex;align-items:center;gap:10px;
+    padding:14px var(--pad-card);border:0;background:#fff;text-align:left;
+    font-family:inherit;font-size:13.5px;font-weight:500;color:var(--text);cursor:pointer;
+  }
+  .faq-q:active{background:var(--bg)}
+  .faq-q-txt{flex:1;min-width:0}
+  .faq-arrow{flex:none;color:var(--text-3);transition:transform .2s ease}
+  .faq-item.open .faq-q{color:#5b21b6;font-weight:600}
+  .faq-item.open .faq-arrow{transform:rotate(180deg);color:#8b5cf6}
+  .faq-a{display:none;padding:0 var(--pad-card) 14px;font-size:12.5px;line-height:1.72;color:var(--text-2)}
+  .faq-item.open .faq-a{display:block}
+  .faq-link{color:#7c3aed;font-weight:600;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+
   /* 支付方式弹层 */
   .pay-title{font-size:15.5px;font-weight:600;text-align:center}
   .pay-pack{
@@ -2634,6 +2655,38 @@
       <div class="pack-title">积分套餐</div>
       <p class="pack-sub">点击卡片即可充值，下单后积分立即到账</p>
       <div id="packList"></div>
+
+      <div class="faq-title">常见问题</div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" onclick="toggleFaq(this)" aria-expanded="false">
+            <span class="faq-q-txt">积分会过期吗？</span>
+            <svg class="faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-a">充值购买的积分长期有效，不因账号闲置或套餐升级而失效。签到、首充加赠、套餐赠送、活动赠送等赠送积分限时有效，到期时间以积分弹层的「积分构成」为准，到期前3天会在积分弹层提醒。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" onclick="toggleFaq(this)" aria-expanded="false">
+            <span class="faq-q-txt">充错了账号怎么办？</span>
+            <svg class="faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-a">请通过 <a class="faq-link" href="#" onclick="event.preventDefault();event.stopPropagation();openServiceLink()">在线客服</a> 联系我们，提供订单号与正确账号，我们将尽快联络技术管理员协助转移。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" onclick="toggleFaq(this)" aria-expanded="false">
+            <span class="faq-q-txt">什么是套餐「加赠」积分？</span>
+            <svg class="faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-a">加赠积分与正常积分一致，可用于全站所有 Al 创作消耗（图片、视频等），不限定场景、当前不过期。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" onclick="toggleFaq(this)" aria-expanded="false">
+            <span class="faq-q-txt">积分可以退款吗？</span>
+            <svg class="faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-a">可以。未消耗的充值积分可申请退款，请联系<a class="faq-link" href="#" onclick="event.preventDefault();event.stopPropagation();openServiceLink()">在线客服</a> 沟通退款事宜。</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -6370,6 +6423,16 @@ function syncCredits(){
   document.getElementById('chargeNum').textContent = credits.toLocaleString();
   const fp = document.getElementById('flowPillNum');
   if (fp) fp.textContent = credits;
+}
+function toggleFaq(btn){
+  const item = btn.closest('.faq-item');
+  if (!item) return;
+  const open = !item.classList.contains('open');
+  item.classList.toggle('open', open);
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function openServiceLink(){
+  toast('在线客服（原型演示，可替换为客服链接）');
 }
 function openCharge(){
   closeOverlays();
