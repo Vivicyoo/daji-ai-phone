@@ -2076,6 +2076,9 @@
   .tpl-tabs::-webkit-scrollbar{display:none}
   .tpl-tab{flex:none;height:30px;padding:0 11px;border:1px solid var(--line-strong);border-radius:15px;background:#fff;color:var(--text-2);font-size:11.5px;font-family:inherit;white-space:nowrap;cursor:pointer}
   .tpl-tab.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  /* 切换工具弹层：横滑类目标签 */
+  .sw-tabs{margin:-4px 0 12px}
+  .sw-tabs .tpl-tab{height:29px;padding:0 12px;font-size:12px}
   .tpl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
   .tpl-card{position:relative;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#f3f4f8;cursor:pointer;padding:0}
   .tpl-card.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(124,107,240,.16)}
@@ -2870,6 +2873,7 @@
   <!-- 单选弹层（语种/参数等） -->
   <div class="sheet" id="pickSheet" aria-label="选择">
     <div class="up-title" id="pickTitle">请选择</div>
+    <div class="tpl-tabs sw-tabs" id="pickCats" style="display:none"></div>
     <div id="pickList" style="max-height:46vh;overflow-y:auto"></div>
     <button class="gl-btn cancel" style="width:100%;margin-top:10px;height:42px" onclick="closeOverlays()">取消</button>
   </div>
@@ -6004,27 +6008,54 @@ function confirmGallery(){
 }
 function toggleGalleryManage(){ toast('管理图片（原型演示）'); }
 
-/* 顶部标题切换同类工具 */
+/* 顶部标题切换工具：横滑类目 + 默认显示当前工具所属类目 */
+let swCat = '';
+function findCatOfFlow(name){
+  if (CATS[activeCat] && CATS[activeCat].tools && CATS[activeCat].tools.some(t => t.name === name)) return activeCat;
+  for (const [k, c] of Object.entries(CATS)){
+    if (c.tools && c.tools.some(t => t.name === name)) return k;
+  }
+  return CATS[activeCat] ? activeCat : 'video';
+}
 function openToolSwitch(){
-  const cat = CATS[activeCat];
-  const list = cat ? cat.tools.map(t => t.name) : [];
-  if (flowName && !list.includes(flowName)) list.unshift(flowName);
+  swCat = findCatOfFlow(flowName);
   document.getElementById('pickTitle').textContent = '切换工具';
+  renderToolSwitch();
+  openSheet(pickSheet);
+}
+function renderToolSwitch(){
+  const bar = document.getElementById('pickCats');
+  bar.style.display = 'flex';
+  bar.innerHTML = TILES.map(t => `<button type="button" class="tpl-tab ${t.key === swCat ? 'on' : ''}" data-cat="${t.key}" onclick="switchToolCat('${t.key}')">${t.name}</button>`).join('');
+  const cat = CATS[swCat];
+  const list = cat && cat.tools ? cat.tools.map(t => t.name) : [];
   document.getElementById('pickList').innerHTML = list.map(n => `
     <div class="up-row" onclick="switchFlowTo('${n}')">
       <span>${n}</span>
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:${n === flowName ? 1 : 0}"><path d="M20 6L9 17l-5-5"/></svg>
     </div>`).join('');
-  openSheet(pickSheet);
+  /* 只横滚类目条，避免整页跟着滚动 */
+  const onTab = bar.querySelector('.tpl-tab.on');
+  if (onTab) bar.scrollLeft = onTab.offsetLeft - (bar.clientWidth - onTab.offsetWidth) / 2;
+}
+function switchToolCat(key){
+  swCat = key;
+  renderToolSwitch();
 }
 function switchFlowTo(n){
   closeOverlays();
+  if (CATS[swCat]){
+    activeCat = swCat;
+    document.querySelectorAll('.tile').forEach(t => t.classList.toggle('on', t.dataset.key === activeCat));
+    render();
+  }
   if (n !== flowName) openFlow(n);
 }
 
 /* 单选弹层 */
 function openPick(key, title, el){
   pickTarget = el;
+  document.getElementById('pickCats').style.display = 'none';
   document.getElementById('pickTitle').textContent = title;
   const cur = el.querySelector('.v').textContent.trim();
   document.getElementById('pickList').innerHTML = (PICK_OPTS[key] || []).map(o => `
